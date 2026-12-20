@@ -908,6 +908,148 @@
       #shiftStatusText { display: none; }
     }
 
+    /* ===== ✨ 4종 기능: 스티커 · 숨김 메모 · 검색 보강 · 카톡 공유 ===== */
+    .share-trigger-btn { position: relative; }
+    .sticker-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 1px;
+      margin-top: -2px;
+      line-height: 1;
+      font-size: 15px;
+      pointer-events: none;
+    }
+    .sticker-row .sticker-emoji { font-size: inherit; line-height: 1; }
+    .day-cell.other-month .sticker-row { opacity: 0.5; }
+    body.font-large .sticker-row { font-size: 20px; }
+
+    .sticker-palette { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sticker-btn {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 8px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: #F8FAFC;
+      color: var(--text-main);
+      font-size: 19px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.1s, border-color 0.1s, transform 0.1s;
+    }
+    .sticker-btn:hover { background: #E2E8F0; }
+    .sticker-btn:active { transform: scale(0.94); }
+    .sticker-btn.selected {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      box-shadow: inset 0 0 0 1.5px #F59E0B;
+    }
+    .sticker-btn.sticker-clear-btn {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 0 12px;
+      color: #BE123C;
+      border-color: #FECDD3;
+      background: #FFF1F2;
+    }
+    .sticker-btn.sticker-clear-btn.disabled { opacity: 0.45; }
+
+    .hidden-memo-group {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px dashed #A78BFA;
+      background: #FAF5FF;
+    }
+    .hidden-memo-label { color: #5B21B6 !important; }
+    .hidden-memo-input { background: #FFFFFF; min-height: 64px; resize: vertical; }
+    .share-day-row { display: flex; justify-content: stretch; margin-top: -2px; }
+    .share-day-btn { width: 100%; text-align: center; }
+    /* 일정 추가/수정 모달: 저장 버튼을 주요 입력 바로 아래 오른쪽에 배치 (모바일 스크롤 없이 바로 탭) */
+    .mid-action-row { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+    .mid-save-btn { min-width: 96px; padding: 9px 24px; font-size: 14px; font-weight: 900; border-radius: 12px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16); }
+    .mid-save-btn:hover { background: #1E293B; border-color: #1E293B; }
+    .mid-save-btn:active { transform: scale(0.98); }
+
+    .share-option {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+    }
+    .share-option-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .share-option-title { font-size: 13px; font-weight: 900; color: var(--text-main); }
+    .share-option-hint { font-size: 10.5px; font-weight: 800; color: #7C3AED; }
+    .share-preview {
+      width: 100%;
+      max-height: 148px;
+      overflow: auto;
+      margin: 0;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .share-btn-row { display: flex; gap: 8px; justify-content: flex-end; }
+    .share-btn-row .action-btn { flex: 1 1 0; text-align: center; }
+
+    .search-result-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+    .search-result-memo {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748B;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-left: 17px;
+    }
+    .search-hidden-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #EDE9FE;
+      border: 1px solid #C4B5FD;
+      color: #5B21B6;
+      font-size: 10.5px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .search-result-item.hidden-memo-result { background: #FAF5FF; }
+    .search-result-item.hidden-memo-result:hover { background: #F3E8FF; }
+
+    .day-cell.search-hit { z-index: 3; }
+    .day-cell.search-hit::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 3px solid #F59E0B;
+      pointer-events: none;
+      animation: searchHitFade 1.8s ease-out forwards;
+    }
+    @keyframes searchHitFade { 0% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
+
+    @media (max-width: 680px) {
+      .sticker-row { font-size: 13px; }
+      .sticker-btn { min-width: 34px; height: 34px; font-size: 17px; }
+      .share-preview { max-height: 118px; }
+    }
+
     /* =====================================================================
        🌙 블랙(다크) 화면 테마 — html[data-theme="dark"]
        ===================================================================== */
@@ -1008,6 +1150,8 @@
     html[data-theme="dark"] .action-btn:hover { background: #273449; }
     html[data-theme="dark"] .action-btn.primary { background: #38BDF8; border-color: #38BDF8; color: #0F172A; }
     html[data-theme="dark"] .action-btn.shortcut { background: #12294A; border-color: #3B82F6; color: #93C5FD; }
+    html[data-theme="dark"] .mid-save-btn { box-shadow: 0 4px 14px rgba(56, 189, 248, 0.28); }
+    html[data-theme="dark"] .mid-save-btn:hover { background: #7DD3FC; border-color: #7DD3FC; }
 
     html[data-theme="dark"] .year-btn { background: #1E293B; border-color: #3B4D68; color: #F1F5F9; }
     html[data-theme="dark"] .year-btn:hover { background: #273449; }
@@ -1071,6 +1215,22 @@
     html[data-theme="dark"] .legend-swatch.sw-off { background: #0F172A; border-color: #FB7185; }
     html[data-theme="dark"] .legend-swatch.sw-leave { background: #0E2A3F; border-color: #38BDF8; }
     html[data-theme="dark"] .legend-swatch.sw-anniv { background: #3A2A0A; border-color: #F59E0B; }
+    /* ✨ 4종 기능 다크 테마 */
+    html[data-theme="dark"] .sticker-btn { background: #1E293B; border-color: #3B4D68; color: #F1F5F9; }
+    html[data-theme="dark"] .sticker-btn:hover { background: #273449; }
+    html[data-theme="dark"] .sticker-btn.selected { background: #3A2A0A; border-color: #F59E0B; box-shadow: inset 0 0 0 1.5px #F59E0B; }
+    html[data-theme="dark"] .sticker-btn.sticker-clear-btn { background: #33141C; border-color: #7F1D1D; color: #FDA4AF; }
+    html[data-theme="dark"] .hidden-memo-group { background: #1A1230; border-color: #7C3AED; }
+    html[data-theme="dark"] .hidden-memo-label { color: #DDD6FE !important; }
+    html[data-theme="dark"] .share-option { background: #162033; border-color: #273449; }
+    html[data-theme="dark"] .share-option-title { color: #F1F5F9; }
+    html[data-theme="dark"] .share-option-hint { color: #C4B5FD; }
+    html[data-theme="dark"] .share-preview { background: #0F172A; border-color: #273449; color: #F1F5F9; }
+    html[data-theme="dark"] .search-result-memo { color: #94A3B8; }
+    html[data-theme="dark"] .search-hidden-badge { background: #2E1065; border-color: #7C3AED; color: #DDD6FE; }
+    html[data-theme="dark"] .search-result-item.hidden-memo-result { background: #1A1230; }
+    html[data-theme="dark"] .search-result-item.hidden-memo-result:hover { background: #2A1C4A; }
+    html[data-theme="dark"] .day-cell.search-hit::after { border-color: #FBBF24; }
   </style>
 </head>
 <body class="font-medium">
@@ -1111,6 +1271,7 @@
           <button type="button" id="nextMonthBtn" class="nav-icon-btn" title="다음 달">&gt;</button>
           <button type="button" id="todayBtn" class="today-btn">오늘</button>
           <button type="button" id="openSearchModalBtn" class="search-trigger-btn" title="검색" aria-label="검색">🔍</button>
+          <button type="button" id="openShareModalBtnTop" class="search-trigger-btn share-trigger-btn" title="카톡 공유" aria-label="카톡 공유">📤</button>
         </div>
       </div>
 
@@ -1214,6 +1375,7 @@
           <button type="button" id="exportJsonBtn" class="action-btn">💾 백업</button>
           <button type="button" id="importJsonBtn" class="action-btn">📂 복원</button>
           <button type="button" id="openImportModalBtn" class="action-btn">📥 .ics</button>
+          <button type="button" id="openShareModalBtn" class="action-btn">📤 공유</button>
           <button type="button" id="savePngBtn" class="action-btn">🖼️ PNG</button>
           <button type="button" id="bottomShortcutBtn" class="action-btn shortcut">📲 바탕화면</button>
         </div>
@@ -1239,7 +1401,7 @@
       </div>
       <div class="search-row">
         <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" class="search-input" placeholder="제목, 날짜(YYYY-MM-DD), 카테고리, 메모 검색" autocomplete="off" />
+        <input type="text" id="searchInput" class="search-input" placeholder="제목, 날짜(YYYY-MM-DD), 카테고리, 메모, 숨김 메모 검색" autocomplete="off" />
         <button type="button" id="searchClearBtn" class="search-clear-btn">×</button>
       </div>
       <div id="searchResults" class="search-results"></div>
@@ -1428,6 +1590,11 @@
       </div>
 
       <div class="form-group">
+        <span class="form-label">🎨 스티커 (날짜에 최대 2개)</span>
+        <div id="stickerPalette" class="sticker-palette" role="group" aria-label="스티커 선택"></div>
+      </div>
+
+      <div class="form-group">
         <label class="form-label" for="eventTitle">제목 (수기 입력)</label>
         <input type="text" id="eventTitle" class="form-control" placeholder="일정 제목을 입력하세요" autocomplete="off" />
       </div>
@@ -1474,6 +1641,11 @@
         <div id="condolenceSubGrid" class="condolence-subgrid"></div>
       </div>
 
+      <!-- 저장 버튼: 주요 입력(제목·카테고리 옵션) 바로 아래 오른쪽 배치 -->
+      <div class="mid-action-row">
+        <button type="button" id="saveItemBtn" class="action-btn primary mid-save-btn">저장</button>
+      </div>
+
       <div class="form-row">
         <div class="form-group">
           <label class="form-label" for="eventRepeat">반복</label>
@@ -1495,12 +1667,18 @@
         <textarea id="eventMemo" class="form-control" rows="2" placeholder="메모를 입력하세요 (선택)"></textarea>
       </div>
 
+      <div class="form-group hidden-memo-group">
+        <label class="form-label hidden-memo-label" for="hiddenMemoInput">👁️ 나만 보는 메모 (달력·공유 미표시)</label>
+        <textarea id="hiddenMemoInput" class="form-control hidden-memo-input" rows="3" placeholder="날짜를 눌렀을 때만 보여요. 달력 칸·그림 저장·공유에는 표시되지 않아요."></textarea>
+      </div>
+
+      <div class="share-day-row">
+        <button type="button" id="shareDayBtn" class="action-btn share-day-btn">📤 이 날 일정 공유 (카톡용)</button>
+      </div>
+
       <div class="modal-footer between">
         <button type="button" id="deleteItemBtn" class="pill-mini-btn danger" style="padding:7px 14px;visibility:hidden;">삭제</button>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="action-btn" data-close="itemModal">취소</button>
-          <button type="button" id="saveItemBtn" class="action-btn primary">저장</button>
-        </div>
+        <button type="button" class="action-btn" data-close="itemModal">취소</button>
       </div>
     </div>
   </div>
@@ -1577,6 +1755,53 @@
     </div>
   </div>
 
+  <!-- 카톡 공유 모달 -->
+  <div id="shareModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="카톡 공유">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">📤 카톡용 일정 공유</h3>
+        <button type="button" class="modal-close-btn" data-close="shareModal">×</button>
+      </div>
+      <div class="share-option">
+        <div class="share-option-head">
+          <span class="share-option-title" id="shareMonthTitle">이번 달 근무·일정 요약</span>
+          <span class="share-option-hint">👁️ 나만 보는 메모 제외</span>
+        </div>
+        <pre id="shareMonthPreview" class="share-preview"></pre>
+        <div class="share-btn-row">
+          <button type="button" id="copyMonthShareBtn" class="action-btn">📋 복사</button>
+          <button type="button" id="nativeMonthShareBtn" class="action-btn primary">📤 공유</button>
+        </div>
+      </div>
+      <div class="share-option">
+        <div class="share-option-head">
+          <span class="share-option-title" id="shareDayTitle">선택한 날짜 일정</span>
+          <span class="share-option-hint">👁️ 나만 보는 메모 제외</span>
+        </div>
+        <pre id="shareDayPreview" class="share-preview"></pre>
+        <div class="share-btn-row">
+          <button type="button" id="copyDayShareBtn" class="action-btn">📋 복사</button>
+          <button type="button" id="nativeDayShareBtn" class="action-btn primary">📤 공유</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 인앱 확인 모달 (alert/confirm 대체) -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="확인">
+    <div class="modal-box" style="max-width:360px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="confirmModalTitle">확인</h3>
+        <button type="button" class="modal-close-btn" data-close="confirmModal">×</button>
+      </div>
+      <p class="modal-reset-text" id="confirmModalText"></p>
+      <div class="modal-footer">
+        <button type="button" class="action-btn" data-close="confirmModal">취소</button>
+        <button type="button" id="confirmModalOkBtn" class="action-btn primary">확인</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1599,10 +1824,14 @@
         customEmblem: 'kia_cal_custom_emblem_v2',
         holidaySeed: 'kia_cal_hol27_seeded_v1',
         lastBackupAt: 'kia_cal_last_backup_at',
-        backupSnoozeUntil: 'kia_cal_backup_snooze_until'
+        backupSnoozeUntil: 'kia_cal_backup_snooze_until',
+        stickers: 'kia_cal_stickers_v1',
+        hiddenMemos: 'kia_cal_hidden_memos_v1'
       };
 
       var QUICK_CATS = ['특근', '연차', '월차', '조퇴', '잔업(O.T)', '생일', '조합활동', '경조휴가'];
+      var STICKER_PALETTE = ['🎂', '🏥', '✈️', '🍻', '🚗', '💰', '📌', '❤️', '⚽', '🎁', '🏖️', '💊'];
+      var MAX_STICKERS = 2;
       var UNION_ACTIVITIES = [
         '임·단협 내부의견 수렴',
         '본조 임원 선거',
@@ -1663,6 +1892,7 @@
         selectedDate: TODAY_KEY,
         filter: 'all',
         searchQuery: '',
+        highlightDate: '',
         annualQuota: 15,
         fontSize: 'medium',
         theme: 'light',
@@ -1676,6 +1906,8 @@
         selectedUnionActivity: '',
         selectedCondolenceGroup: '사망',
         items: [],
+        stickers: {},
+        hiddenMemos: {},
         shiftConfig: {
           anchorDate: '2026-12-14',
           anchorShift: 'day'
@@ -2023,9 +2255,310 @@
           state.emblemShow = showRaw === null ? true : showRaw !== '0';
           state.customEmblem = safeGet(KEYS.customEmblem) || '';
         } catch (e) {}
+        try {
+          var stRes = null;
+          try { stRes = JSON.parse(safeGet(KEYS.stickers) || '{}'); } catch (e1) { stRes = {}; }
+          state.stickers = sanitizeStickersMap(stRes);
+        } catch (e2) { state.stickers = {}; }
+        try {
+          var hmRes = null;
+          try { hmRes = JSON.parse(safeGet(KEYS.hiddenMemos) || '{}'); } catch (e3) { hmRes = {}; }
+          state.hiddenMemos = sanitizeHiddenMemosMap(hmRes);
+        } catch (e4) { state.hiddenMemos = {}; }
       }
 
       function saveItems() { safeSet(KEYS.events, JSON.stringify(state.items)); }
+
+      /* ===== ✨ 스티커 · 숨김 메모 저장/조회 ===== */
+      function sanitizeStickersMap(obj) {
+        var out = {};
+        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return out;
+        Object.keys(obj).forEach(function (dk) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) return;
+          var arr = obj[dk];
+          if (!Array.isArray(arr)) return;
+          var clean = [];
+          arr.forEach(function (em) {
+            if (typeof em === 'string' && em && clean.indexOf(em) === -1 && clean.length < MAX_STICKERS) clean.push(em);
+          });
+          if (clean.length) out[dk] = clean;
+        });
+        return out;
+      }
+      function sanitizeHiddenMemosMap(obj) {
+        var out = {};
+        if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return out;
+        Object.keys(obj).forEach(function (dk) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) return;
+          var t = obj[dk];
+          if (typeof t === 'string' && t.trim()) out[dk] = t.trim();
+        });
+        return out;
+      }
+      function saveStickers() { safeSet(KEYS.stickers, JSON.stringify(state.stickers || {})); }
+      function saveHiddenMemos() { safeSet(KEYS.hiddenMemos, JSON.stringify(state.hiddenMemos || {})); }
+      function getStickers(dk) {
+        var arr = state.stickers && state.stickers[dk];
+        return Array.isArray(arr) ? arr.slice(0, MAX_STICKERS) : [];
+      }
+      function toggleSticker(dk, emoji) {
+        if (!dk || !emoji) return false;
+        if (!state.stickers) state.stickers = {};
+        var arr = getStickers(dk);
+        var idx = arr.indexOf(emoji);
+        if (idx !== -1) {
+          arr.splice(idx, 1);
+        } else {
+          if (arr.length >= MAX_STICKERS) {
+            showToast('스티커는 최대 2개까지 붙일 수 있어요');
+            return false;
+          }
+          arr.push(emoji);
+        }
+        if (arr.length) state.stickers[dk] = arr; else delete state.stickers[dk];
+        saveStickers();
+        if (arr.length) showToast('스티커를 ' + arr.join(' ') + ' 붙였어요');
+        else showToast('스티커를 뗐어요');
+        return true;
+      }
+      function clearStickers(dk) {
+        if (!dk) return;
+        if (state.stickers) delete state.stickers[dk];
+        saveStickers();
+      }
+      function getHiddenMemo(dk) {
+        if (!dk || !state.hiddenMemos) return '';
+        var v = state.hiddenMemos[dk];
+        return typeof v === 'string' ? v : '';
+      }
+      function setHiddenMemo(dk, text) {
+        if (!dk) return;
+        var t = String(text == null ? '' : text).replace(/^\s+|\s+$/g, '');
+        if (!state.hiddenMemos) state.hiddenMemos = {};
+        if (t) state.hiddenMemos[dk] = t; else delete state.hiddenMemos[dk];
+        saveHiddenMemos();
+      }
+
+      /* ===== ✨ 공유 텍스트 생성 (숨김 메모 절대 제외) ===== */
+      function shareShiftLabel(dk) {
+        var st = getShiftInfo(dk);
+        if (st.type === 'off') return '휴무';
+        return st.type === 'night' ? '야간' : '주간';
+      }
+      function shortShareDate(dk) {
+        var dt = parseDateKey(dk);
+        return (dt.getMonth() + 1) + '/' + dt.getDate() + '(' + DAY_NAMES[dt.getDay()] + ')';
+      }
+      function fullShareDate(dk) {
+        var dt = parseDateKey(dk);
+        return dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 (' + DAY_NAMES[dt.getDay()] + ')';
+      }
+      function getPublicDayItems(dk) {
+        var all = state.items.filter(function (it) { return itemMatchesDate(it, dk); });
+        var anniv = getAnniversaryItemForDate(dk);
+        if (anniv) all.push(anniv);
+        var seen = {};
+        return all.filter(function (it) {
+          var k = dk + '|' + it.title + '|' + it.category;
+          if (seen[k]) return false;
+          seen[k] = true;
+          return true;
+        });
+      }
+      function buildMonthShareText(year, month) {
+        var y = (year === undefined || year === null) ? state.year : year;
+        var m = (month === undefined || month === null) ? state.month : month;
+        var lines = [];
+        lines.push('📅 ' + y + '년 ' + (m + 1) + '월 근무·일정');
+        var daysInMonth = new Date(y, m + 1, 0).getDate();
+        var runs = [];
+        var curRun = null;
+        for (var d = 1; d <= daysInMonth; d++) {
+          var dk = fmtDateKey(y, m, d);
+          var lab = shareShiftLabel(dk);
+          if (curRun && curRun.label === lab) {
+            curRun.end = dk;
+          } else {
+            curRun = { start: dk, end: dk, label: lab };
+            runs.push(curRun);
+          }
+        }
+        lines.push('');
+        lines.push('🗓️ 근무');
+        runs.forEach(function (r) {
+          var range = (r.start === r.end) ? shortShareDate(r.start) : (shortShareDate(r.start) + '~' + shortShareDate(r.end));
+          lines.push('· ' + range + ' ' + r.label);
+        });
+        var evLines = [];
+        for (var d2 = 1; d2 <= daysInMonth; d2++) {
+          var dk2 = fmtDateKey(y, m, d2);
+          var items = getPublicDayItems(dk2);
+          var stickers = getStickers(dk2);
+          if (!items.length && !stickers.length) continue;
+          var parts = items.map(function (it) {
+            var t = it.title || '';
+            if ((it.category === '조퇴' || it.category === '잔업(O.T)') && Number(it.hours) > 0) t += ' ' + formatHours(it.hours);
+            return t;
+          });
+          var prefix = stickers.length ? stickers.join('') + ' ' : '';
+          evLines.push('· ' + shortShareDate(dk2) + ' ' + prefix + parts.join(', '));
+        }
+        lines.push('');
+        if (evLines.length) {
+          lines.push('📌 일정');
+          lines = lines.concat(evLines);
+        } else {
+          lines.push('📌 일정 없음');
+        }
+        return lines.join('\n');
+      }
+      function buildDayShareText(dk) {
+        var key = /^\d{4}-\d{2}-\d{2}$/.test(String(dk || '')) ? dk : (state.selectedDate || TODAY_KEY);
+        var items = getPublicDayItems(key);
+        var stickers = getStickers(key);
+        var lines = [];
+        lines.push('📅 ' + fullShareDate(key) + ' 일정');
+        lines.push('· 근무: ' + shareShiftLabel(key));
+        if (stickers.length) lines.push('· 스티커: ' + stickers.join(' '));
+        if (items.length) {
+          items.forEach(function (it) {
+            var line = '· ' + (it.title || '');
+            if (it.category && it.category !== '일반') line += ' [' + it.category + ']';
+            if ((it.category === '조퇴' || it.category === '잔업(O.T)') && Number(it.hours) > 0) line += ' ' + formatHours(it.hours);
+            if (it.memo && it.memo !== '2027 달력 휴일') {
+              var memo = String(it.memo).replace(/\s+/g, ' ');
+              if (memo.length > 80) memo = memo.slice(0, 80) + '…';
+              line += ' — ' + memo;
+            }
+            lines.push(line);
+          });
+        } else {
+          lines.push('· 등록된 일정 없음');
+        }
+        return lines.join('\n');
+      }
+      function copyTextToClipboard(text, onDone) {
+        function fallback() {
+          var ok = false;
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', 'readonly');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            try { ta.focus(); } catch (e1) {}
+            try { if (ta.select) ta.select(); } catch (e2) {}
+            try { ok = document.execCommand('copy'); } catch (e3) { ok = false; }
+            try { document.body.removeChild(ta); } catch (e4) {}
+          } catch (e) { ok = false; }
+          if (onDone) onDone(!!ok);
+          return !!ok;
+        }
+        try {
+          if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(function () {
+              if (onDone) onDone(true);
+            }).catch(function () {
+              fallback();
+            });
+            return true;
+          }
+        } catch (e) {}
+        return fallback();
+      }
+      function copyShareText(text) {
+        copyTextToClipboard(text, function (ok) {
+          showToast(ok ? '카톡에 붙여넣기 할 수 있게 복사했어요!' : '복사에 실패했어요. 다시 시도해 주세요.');
+        });
+      }
+      function shareOrCopy(title, text) {
+        try {
+          if (navigator && typeof navigator.share === 'function') {
+            navigator.share({ title: title, text: text }).catch(function (err) {
+              if (err && err.name === 'AbortError') return;
+              copyShareText(text);
+            });
+            return true;
+          }
+        } catch (e) {}
+        copyShareText(text);
+        return false;
+      }
+      function refreshShareModal() {
+        var monthText = buildMonthShareText(state.year, state.month);
+        var dayKey = state.selectedDate || TODAY_KEY;
+        var dayText = buildDayShareText(dayKey);
+        var mt = document.getElementById('shareMonthTitle');
+        if (mt) mt.textContent = state.year + '년 ' + (state.month + 1) + '월 근무·일정 요약';
+        var dt = document.getElementById('shareDayTitle');
+        if (dt) dt.textContent = dayKey + ' (' + fullShareDate(dayKey) + ') 일정';
+        var mp = document.getElementById('shareMonthPreview');
+        if (mp) mp.textContent = monthText;
+        var dp = document.getElementById('shareDayPreview');
+        if (dp) dp.textContent = dayText;
+      }
+      var confirmModalCallback = null;
+      function openConfirmModal(title, text, onOk) {
+        confirmModalCallback = (typeof onOk === 'function') ? onOk : null;
+        var t = document.getElementById('confirmModalTitle');
+        if (t) t.textContent = title || '확인';
+        var m = document.getElementById('confirmModalText');
+        if (m) m.textContent = text || '';
+        var modal = document.getElementById('confirmModal');
+        if (modal) modal.classList.add('open');
+      }
+      function getModalDateKey() {
+        var v = document.getElementById('eventDateInput').value.trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+        return state.selectedDate || TODAY_KEY;
+      }
+      function renderStickerPalette(dk) {
+        var box = document.getElementById('stickerPalette');
+        if (!box) return;
+        var key = /^\d{4}-\d{2}-\d{2}$/.test(String(dk || '')) ? dk : getModalDateKey();
+        box.innerHTML = '';
+        var chosen = getStickers(key);
+        STICKER_PALETTE.forEach(function (em) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'sticker-btn' + (chosen.indexOf(em) !== -1 ? ' selected' : '');
+          b.textContent = em;
+          b.setAttribute('data-sticker', em);
+          b.setAttribute('aria-pressed', chosen.indexOf(em) !== -1 ? 'true' : 'false');
+          b.addEventListener('click', function () {
+            var curKey = getModalDateKey();
+            if (toggleSticker(curKey, em)) {
+              renderStickerPalette(curKey);
+              renderCalendar();
+            }
+          });
+          box.appendChild(b);
+        });
+        var clearBtn = document.createElement('button');
+        clearBtn.type = 'button';
+        clearBtn.id = 'clearStickersBtn';
+        clearBtn.className = 'sticker-btn sticker-clear-btn' + (chosen.length ? '' : ' disabled');
+        clearBtn.textContent = '지우기';
+        clearBtn.setAttribute('aria-label', '스티커 지우기');
+        clearBtn.addEventListener('click', function () {
+          var curKey = getModalDateKey();
+          if (getStickers(curKey).length === 0) { showToast('지울 스티커가 없어요'); return; }
+          clearStickers(curKey);
+          renderStickerPalette(curKey);
+          renderCalendar();
+          showToast('스티커를 지웠어요');
+        });
+        box.appendChild(clearBtn);
+      }
+      function syncDateExtras(dk) {
+        var key = /^\d{4}-\d{2}-\d{2}$/.test(String(dk || '')) ? dk : getModalDateKey();
+        var hm = document.getElementById('hiddenMemoInput');
+        if (hm) hm.value = getHiddenMemo(key);
+        renderStickerPalette(key);
+      }
+
 
       function getMonday(dt) {
         var d = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
@@ -2202,7 +2735,8 @@
             cell.className = 'day-cell shift-' + shift.type +
               (hasLeave ? ' has-leave' : '') +
               (isOther ? ' other-month' : '') +
-              (dk === state.selectedDate ? ' selected' : '');
+              (dk === state.selectedDate ? ' selected' : '') +
+              (dk === state.highlightDate ? ' search-hit' : '');
             cell.setAttribute('data-date', dk);
 
             var top = document.createElement('div');
@@ -2232,6 +2766,20 @@
             top.appendChild(num);
             top.appendChild(badges);
             cell.appendChild(top);
+
+            // 🎨 날짜 스티커 (공개 표시 — 숨김 메모는 여기에 절대 렌더링하지 않음)
+            var dayStickers = getStickers(dk);
+            if (dayStickers.length) {
+              var stRow = document.createElement('div');
+              stRow.className = 'sticker-row';
+              dayStickers.forEach(function (em) {
+                var stEl = document.createElement('span');
+                stEl.className = 'sticker-emoji';
+                stEl.textContent = em;
+                stRow.appendChild(stEl);
+              });
+              cell.appendChild(stRow);
+            }
 
             // 음력 날짜는 일요일(dow === 0)에만 표시
             if (dow === 0) {
@@ -2370,9 +2918,10 @@
 
       function openItemModal(dk, item) {
         state.editingId = item ? item.id : null;
+        var dateKey = item ? item.startDate : (dk || state.selectedDate);
         document.getElementById('itemModalTitle').textContent = item ? '일정 수정' : '일정 추가';
         document.getElementById('deleteItemBtn').style.visibility = item ? 'visible' : 'hidden';
-        document.getElementById('eventDateInput').value = item ? item.startDate : (dk || state.selectedDate);
+        document.getElementById('eventDateInput').value = dateKey;
         document.getElementById('eventTitle').value = item ? (item.title || '') : '';
         document.getElementById('eventCategory').value = item ? (item.category || '일반') : '일반';
         document.getElementById('eventRepeat').value = item ? (item.repeatType || 'none') : 'none';
@@ -2380,48 +2929,100 @@
         document.getElementById('eventHoursInput').value = h;
         document.getElementById('eventHoursDirect').value = h;
         document.getElementById('eventMemo').value = item ? (item.memo || '') : '';
+        // 날짜별 스티커 선택 + 나만 보는 메모 불러오기 (달력 칸에는 표시 안 함)
+        syncDateExtras(dateKey);
         renderQuickChips();
         toggleSubPanels();
         document.getElementById('itemModal').classList.add('open');
+      }
+
+      function jumpToSearchResult(r) {
+        if (!r || !/^\d{4}-\d{2}-\d{2}$/.test(r.date || '')) return;
+        var dk = r.date;
+        var dt = parseDateKey(dk);
+        state.year = dt.getFullYear();
+        state.month = dt.getMonth();
+        state.selectedDate = dk;
+        state.highlightDate = dk;
+        var sm = document.getElementById('searchModal');
+        if (sm) sm.classList.remove('open');
+        renderCalendar();
+        setTimeout(function () {
+          if (state.highlightDate === dk) {
+            state.highlightDate = '';
+            renderCalendar();
+          }
+        }, 2200);
+        if (r.kind === 'hidden') {
+          openItemModal(dk, null);
+        } else if (r.item) {
+          openItemModal(dk, r.item);
+        } else {
+          openItemModal(dk, null);
+        }
       }
 
       function renderSearch() {
         var q = state.searchQuery.trim().toLowerCase();
         var clearBtn = document.getElementById('searchClearBtn');
         var box = document.getElementById('searchResults');
-        clearBtn.classList.toggle('visible', q.length > 0);
+        if (clearBtn) clearBtn.classList.toggle('visible', q.length > 0);
+        if (!box) return;
         box.innerHTML = '';
         if (!q) {
-          box.innerHTML = '<div class="search-empty">검색어를 입력하면 전체 일정을 찾아드립니다.</div>';
+          box.innerHTML = '<div class="search-empty">검색어를 입력하면 전체 일정과 숨김 메모를 찾아드립니다.</div>';
           return;
         }
         var seenSearch = {};
-        var matches = state.items.filter(function (it) {
-          return (it.title + ' ' + it.startDate + ' ' + (it.category || '') + ' ' + (it.memo || '')).toLowerCase().indexOf(q) !== -1;
-        }).filter(function (it) {
-          var k = it.startDate + '|' + it.title + '|' + it.category;
-          if (seenSearch[k]) return false;
+        var results = [];
+        (state.items || []).forEach(function (it) {
+          if (!it) return;
+          var hay = [it.title || '', it.startDate || '', it.category || '', it.memo || ''].join(' ').toLowerCase();
+          if (hay.indexOf(q) === -1) return;
+          var k = (it.startDate || '') + '|' + (it.title || '') + '|' + (it.category || '');
+          if (seenSearch[k]) return;
           seenSearch[k] = true;
-          return true;
+          results.push({ kind: 'event', date: it.startDate, title: it.title, category: it.category, memo: it.memo || '', item: it });
         });
-        if (!matches.length) {
+        Object.keys(state.hiddenMemos || {}).forEach(function (dk) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) return;
+          var text = state.hiddenMemos[dk];
+          if (typeof text !== 'string' || !text) return;
+          if ((dk + ' ' + text).toLowerCase().indexOf(q) === -1) return;
+          results.push({ kind: 'hidden', date: dk, title: text, memo: '', item: null });
+        });
+        results.sort(function (a, b) {
+          if (a.date === b.date) return a.kind === 'hidden' ? -1 : 1;
+          return a.date < b.date ? -1 : 1;
+        });
+        if (!results.length) {
           box.innerHTML = '<div class="search-empty">검색 결과가 없습니다.</div>';
           return;
         }
-        matches.slice(0, 30).forEach(function (it) {
+        results.slice(0, 60).forEach(function (r) {
           var b = document.createElement('button');
           b.type = 'button';
-          b.className = 'search-result-item';
-          b.innerHTML = '<div class="search-result-left"><span class="search-dot" style="background:' + (CATEGORY_COLORS[it.category] || '#334155') + ';"></span><span class="search-result-title">' + escapeHtml(it.title) + '</span></div><span class="search-result-date">' + escapeHtml(it.startDate) + '</span>';
-          b.addEventListener('click', function () {
-            var dt = parseDateKey(it.startDate);
-            state.year = dt.getFullYear();
-            state.month = dt.getMonth();
-            state.selectedDate = it.startDate;
-            document.getElementById('searchModal').classList.remove('open');
-            renderCalendar();
-            openItemModal(it.startDate, it);
-          });
+          b.className = 'search-result-item' + (r.kind === 'hidden' ? ' hidden-memo-result' : '');
+          b.setAttribute('data-result-kind', r.kind);
+          b.setAttribute('data-result-date', r.date);
+          if (r.kind === 'hidden') {
+            var snippet = String(r.title || '').replace(/\s+/g, ' ');
+            if (snippet.length > 70) snippet = snippet.slice(0, 70) + '…';
+            b.innerHTML = '<div class="search-result-main"><div class="search-result-left">' +
+              '<span class="search-hidden-badge">👁️ 숨김 메모</span>' +
+              '<span class="search-result-title">' + escapeHtml(snippet) + '</span>' +
+              '</div></div><span class="search-result-date">' + escapeHtml(r.date) + '</span>';
+          } else {
+            var memoSnip = String(r.memo || '').replace(/\s+/g, ' ');
+            if (memoSnip.length > 50) memoSnip = memoSnip.slice(0, 50) + '…';
+            b.innerHTML = '<div class="search-result-main"><div class="search-result-left">' +
+              '<span class="search-dot" style="background:' + (CATEGORY_COLORS[r.category] || '#334155') + ';"></span>' +
+              '<span class="search-result-title">' + escapeHtml(r.title || '') + '</span>' +
+              '</div>' +
+              (memoSnip ? '<div class="search-result-memo">' + escapeHtml(memoSnip) + '</div>' : '') +
+              '</div><span class="search-result-date">' + escapeHtml(r.date) + '</span>';
+          }
+          b.addEventListener('click', function () { jumpToSearchResult(r); });
           box.appendChild(b);
         });
       }
@@ -2468,6 +3069,14 @@
                 if (pLunar) {
                   ctx.font = 'bold 11px sans-serif';
                   ctx.fillText((pLunar.isLeap ? '윤' : '') + pLunar.month + '.' + pLunar.day, x + 8, y + 40);
+                }
+              }
+              // 🎨 스티커만 그림에 표시 (숨김 메모는 절대 그리지 않음)
+              var pStickers = getStickers(dk);
+              if (pStickers.length) {
+                ctx.font = '18px sans-serif';
+                for (var psi = 0; psi < pStickers.length; psi++) {
+                  ctx.fillText(pStickers[psi], x + cw - 28 - psi * 20, y + 26);
                 }
               }
               cur.setDate(cur.getDate() + 1);
@@ -2551,6 +3160,10 @@
           document.getElementById('searchClearBtn').addEventListener('click', function () {
             state.searchQuery = ''; document.getElementById('searchInput').value = ''; renderSearch();
           });
+          document.getElementById('eventDateInput').addEventListener('change', function (e) {
+            var v = String(e.target.value || '').trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(v)) syncDateExtras(v);
+          });
 
           document.querySelectorAll('.filter-tab').forEach(function (tab) {
             tab.addEventListener('click', function () {
@@ -2609,7 +3222,23 @@
           document.getElementById('saveItemBtn').addEventListener('click', function () {
             var dk = document.getElementById('eventDateInput').value.trim();
             var title = document.getElementById('eventTitle').value.trim();
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(dk) || !title) {
+            var hmEl = document.getElementById('hiddenMemoInput');
+            var hiddenText = hmEl ? hmEl.value : '';
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) {
+              showToast('날짜(YYYY-MM-DD)를 확인하세요.'); return;
+            }
+            // 👁️ 나만 보는 메모는 날짜 단위로 저장 (달력·공유·그림저장에는 사용되지 않음)
+            var prevHiddenText = getHiddenMemo(dk);
+            setHiddenMemo(dk, hiddenText);
+            if (!title) {
+              if (!state.editingId && (hiddenText.trim() || prevHiddenText.trim() || getStickers(dk).length)) {
+                document.getElementById('itemModal').classList.remove('open');
+                renderCalendar();
+                if (hiddenText.trim()) showToast('나만 보는 메모를 저장했어요');
+                else if (prevHiddenText.trim()) showToast('나만 보는 메모를 지웠어요');
+                else showToast('스티커를 저장했어요');
+                return;
+              }
               showToast('날짜(YYYY-MM-DD)와 제목을 입력하세요.'); return;
             }
             var cat = document.getElementById('eventCategory').value;
@@ -2962,22 +3591,50 @@
             r.onload = function (ev) {
               try {
                 var data = JSON.parse(String(ev.target.result || ''));
-                if (!Array.isArray(data)) throw new Error('not array');
-                var valid = data.filter(function (it) {
+                var rawItems = null;
+                var hasStickers = false;
+                var hasHidden = false;
+                if (Array.isArray(data)) {
+                  // 구형 백업: 일정 배열만 있음 (스티커·숨김 메모는 현재 값 유지)
+                  rawItems = data;
+                } else if (data && typeof data === 'object' && Array.isArray(data.items)) {
+                  rawItems = data.items;
+                  hasStickers = !!(data.stickers && typeof data.stickers === 'object' && !Array.isArray(data.stickers));
+                  hasHidden = !!(data.hiddenMemos && typeof data.hiddenMemos === 'object' && !Array.isArray(data.hiddenMemos));
+                } else {
+                  throw new Error('unknown backup format');
+                }
+                var valid = rawItems.filter(function (it) {
                   return it && typeof it.title === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(it.startDate || '');
                 });
-                if (valid.length === 0) { showToast('복원할 일정이 없습니다'); return; }
-                if (!window.confirm(valid.length + '건의 일정으로 교체하시겠습니까? 현재 일정은 자동 백업되어 복구 버튼으로 되돌릴 수 있습니다.')) return;
-                safeSet(KEYS.backup, JSON.stringify(state.items));
-                state.items = valid;
-                saveItems(); renderCalendar();
-                showToast(valid.length + '건 복원 완료');
+                var incomingStickers = hasStickers ? sanitizeStickersMap(data.stickers) : null;
+                var incomingHidden = hasHidden ? sanitizeHiddenMemosMap(data.hiddenMemos) : null;
+                if (valid.length === 0 && !hasStickers && !hasHidden) { showToast('복원할 일정이 없습니다'); return; }
+                var extrasNote = (hasStickers || hasHidden) ? ' (스티커·숨김 메모 포함)' : '';
+                var confirmMsg = valid.length + '건의 일정' + extrasNote + '으로 교체하시겠습니까? 현재 일정은 자동 백업되어 복구 버튼으로 되돌릴 수 있습니다.';
+                openConfirmModal('📂 백업 복원', confirmMsg, function () {
+                  safeSet(KEYS.backup, JSON.stringify(state.items));
+                  state.items = valid;
+                  saveItems();
+                  if (incomingStickers) { state.stickers = incomingStickers; saveStickers(); }
+                  if (incomingHidden) { state.hiddenMemos = incomingHidden; saveHiddenMemos(); }
+                  renderCalendar();
+                  showToast(valid.length + '건 복원 완료' + ((hasStickers || hasHidden) ? ' (스티커·숨김 메모 포함)' : ''));
+                });
               } catch (err) { showToast('백업 파일을 읽을 수 없습니다'); }
             };
             r.readAsText(f, 'utf-8');
           });
           document.getElementById('exportJsonBtn').addEventListener('click', function () {
-            var blob = new Blob([JSON.stringify(state.items, null, 2)], { type: 'application/json' });
+            var backupPayload = {
+              app: 'kia-calendar',
+              schemaVersion: 3,
+              exportedAt: new Date().toISOString(),
+              items: state.items,
+              stickers: state.stickers || {},
+              hiddenMemos: state.hiddenMemos || {}
+            };
+            var blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
             var url = URL.createObjectURL(blob);
             var a = document.createElement('a');
             a.href = url;
@@ -2990,6 +3647,48 @@
             renderBackupReminder();
             showToast('백업 파일을 저장했어요');
           });
+          // 📤 카톡 공유 모달
+          function openShareModal() {
+            refreshShareModal();
+            var sm = document.getElementById('shareModal');
+            if (sm) sm.classList.add('open');
+          }
+          var shareTopBtn = document.getElementById('openShareModalBtnTop');
+          if (shareTopBtn) shareTopBtn.addEventListener('click', openShareModal);
+          var shareBottomBtn = document.getElementById('openShareModalBtn');
+          if (shareBottomBtn) shareBottomBtn.addEventListener('click', openShareModal);
+          var copyMonthBtn = document.getElementById('copyMonthShareBtn');
+          if (copyMonthBtn) copyMonthBtn.addEventListener('click', function () {
+            copyShareText(buildMonthShareText(state.year, state.month));
+          });
+          var copyDayBtn = document.getElementById('copyDayShareBtn');
+          if (copyDayBtn) copyDayBtn.addEventListener('click', function () {
+            copyShareText(buildDayShareText(state.selectedDate || TODAY_KEY));
+          });
+          var nativeMonthBtn = document.getElementById('nativeMonthShareBtn');
+          if (nativeMonthBtn) nativeMonthBtn.addEventListener('click', function () {
+            shareOrCopy(state.year + '년 ' + (state.month + 1) + '월 근무·일정', buildMonthShareText(state.year, state.month));
+          });
+          var nativeDayBtn = document.getElementById('nativeDayShareBtn');
+          if (nativeDayBtn) nativeDayBtn.addEventListener('click', function () {
+            var dk = state.selectedDate || TODAY_KEY;
+            shareOrCopy(fullShareDate(dk) + ' 일정', buildDayShareText(dk));
+          });
+          var shareDayBtn = document.getElementById('shareDayBtn');
+          if (shareDayBtn) shareDayBtn.addEventListener('click', function () {
+            var dk = document.getElementById('eventDateInput').value.trim();
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) dk = state.selectedDate || TODAY_KEY;
+            shareOrCopy(fullShareDate(dk) + ' 일정', buildDayShareText(dk));
+          });
+          var confirmOkBtn = document.getElementById('confirmModalOkBtn');
+          if (confirmOkBtn) confirmOkBtn.addEventListener('click', function () {
+            var cb = confirmModalCallback;
+            confirmModalCallback = null;
+            var cm = document.getElementById('confirmModal');
+            if (cm) cm.classList.remove('open');
+            if (typeof cb === 'function') cb();
+          });
+
           var backupNowBtn = document.getElementById('backupNowBtn');
           if (backupNowBtn) backupNowBtn.addEventListener('click', function () {
             document.getElementById('exportJsonBtn').click();

@@ -3,7 +3,7 @@
  * 페이지(HTML)는 네트워크 우선 → 항상 최신 index.html을 받고, 오프라인일 때만 캐시로 엽니다.
  * 그 밖의 같은 출처 정적 파일은 캐시 우선으로 응답합니다.
  */
-const CACHE_NAME = 'kia-calendar-cache-v4';
+const CACHE_NAME = 'kia-calendar-cache-v7';
 const CORE_ASSETS = ['./', './index.html', './index-4.html'];
 
 self.addEventListener('install', function (event) {
