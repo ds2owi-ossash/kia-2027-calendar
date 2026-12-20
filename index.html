@@ -444,6 +444,7 @@
     .event-chip.early-leave-chip { background: #FFEDD5 !important; color: #C2410C !important; border: 1px solid #FB923C; }
     .event-chip.ot-hours-chip { background: #FFE4E6 !important; color: #9F1239 !important; border: 1px solid #FDA4AF; }
     .event-chip.union-chip { background: #F3E8FF !important; color: #6B21A8 !important; border: 1px solid #C084FC; }
+    .event-chip.meeting-chip { background: #EEF2FF !important; color: #3730A3 !important; border: 1px solid #A5B4FC; }
     .event-chip.anniversary-chip { background: #FEF3C7 !important; color: #B45309 !important; border: 1px solid #F59E0B; }
     .more-chip { font-size: 10px; font-weight: 800; color: #334155; padding-left: 2px; pointer-events: none; }
 
@@ -820,6 +821,8 @@
     .sub-panel.union { background: #FAF5FF; border-color: #D8B4FE; }
     .sub-panel.condolence { background: #F1F5F9; border-color: #CBD5E1; }
     .sub-panel.hours { background: #FFF7ED; border-color: #FDBA74; }
+    .sub-panel.meeting { background: #EEF2FF; border-color: #A5B4FC; }
+    .meeting-panel-label { color: #3730A3; }
 
     .hours-quick-grid { display: flex; flex-wrap: wrap; gap: 6px; }
     .hours-quick-chip { padding: 5px 10px; border-radius: 999px; border: 1.5px solid #FB923C; background: #FFFFFF; color: #C2410C; font-size: 12px; font-weight: 800; cursor: pointer; }
@@ -835,6 +838,10 @@
     .union-activity-grid { display: flex; flex-wrap: wrap; gap: 6px; }
     .union-activity-chip { padding: 5px 10px; border-radius: 999px; border: 1.5px solid #D8B4FE; background: #FFFFFF; color: #6B21A8; font-size: 11.5px; font-weight: 800; cursor: pointer; }
     .union-activity-chip.active { background: #6B21A8; border-color: #6B21A8; color: #FFFFFF; }
+
+    .meeting-type-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .meeting-type-chip { padding: 5px 10px; border-radius: 999px; border: 1.5px solid #A5B4FC; background: #FFFFFF; color: #3730A3; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .meeting-type-chip.active { background: #4338CA; border-color: #4338CA; color: #FFFFFF; }
 
     .radio-row { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 800; }
     .radio-row label, .checkbox-row { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; font-weight: 800; }
@@ -1126,6 +1133,7 @@
     html[data-theme="dark"] .event-chip.early-leave-chip { background: #3B1F0B !important; color: #FDBA74 !important; border: 1px solid #C2410C; }
     html[data-theme="dark"] .event-chip.ot-hours-chip { background: #3B1220 !important; color: #FDA4AF !important; border: 1px solid #9F1239; }
     html[data-theme="dark"] .event-chip.union-chip { background: #2E1A47 !important; color: #D8B4FE !important; border: 1px solid #9333EA; }
+    html[data-theme="dark"] .event-chip.meeting-chip { background: #1E1B4B !important; color: #C7D2FE !important; border: 1px solid #6366F1; }
     html[data-theme="dark"] .event-chip.anniversary-chip { background: #3A2A0A !important; color: #FCD34D !important; border: 1px solid #B45309; }
 
     html[data-theme="dark"] .swipe-hint { background: #111B2E; color: #94A3B8; }
@@ -1194,6 +1202,8 @@
     html[data-theme="dark"] .sub-panel.union { background: #221338; border-color: #6B21A8; }
     html[data-theme="dark"] .sub-panel.condolence { background: #162033; border-color: #334155; }
     html[data-theme="dark"] .sub-panel.hours { background: #2B1A0C; border-color: #C2410C; }
+    html[data-theme="dark"] .sub-panel.meeting { background: #1B2145; border-color: #4F46E5; }
+    html[data-theme="dark"] .meeting-panel-label { color: #C7D2FE !important; }
     html[data-theme="dark"] .hours-quick-chip { background: #2B1A0C; border-color: #FB923C; color: #FDBA74; }
     html[data-theme="dark"] .hours-quick-chip.active { background: #EA580C; border-color: #EA580C; color: #FFFFFF; }
     html[data-theme="dark"] .condolence-group-btn { background: #1E293B; border-color: #64748B; color: #CBD5E1; }
@@ -1203,6 +1213,8 @@
     html[data-theme="dark"] .condolence-item-chip.active { background: #64748B; border-color: #94A3B8; color: #FFFFFF; }
     html[data-theme="dark"] .union-activity-chip { background: #221338; border-color: #6B21A8; color: #D8B4FE; }
     html[data-theme="dark"] .union-activity-chip.active { background: #9333EA; border-color: #9333EA; color: #FFFFFF; }
+    html[data-theme="dark"] .meeting-type-chip { background: #1E1B4B; border-color: #4F46E5; color: #C7D2FE; }
+    html[data-theme="dark"] .meeting-type-chip.active { background: #6366F1; border-color: #6366F1; color: #FFFFFF; }
 
     html[data-theme="dark"] .toast { background: #E2E8F0; color: #0F172A; }
     html[data-theme="dark"] .backup-reminder { background: #2A2110; border-color: #B45309; color: #FCD34D; }
@@ -1297,6 +1309,7 @@
         <button type="button" class="filter-tab" data-filter="early">조퇴</button>
         <button type="button" class="filter-tab" data-filter="ot_hours">잔업(O.T)</button>
         <button type="button" class="filter-tab" data-filter="condolence_union">경조·조합</button>
+        <button type="button" class="filter-tab" data-filter="meeting">회의</button>
         <button type="button" class="filter-tab" data-filter="bday_anniv">생일·기념일</button>
       </div>
     </section>
@@ -1583,6 +1596,7 @@
             <option value="생일">생일</option>
             <option value="조합활동">조합활동</option>
             <option value="경조휴가">경조휴가</option>
+            <option value="회의">회의</option>
             <option value="정기휴가">정기휴가</option>
             <option value="기아·사내">기아·사내</option>
           </select>
@@ -1639,6 +1653,12 @@
       <div id="condolenceOptions" class="sub-panel condolence">
         <div id="condolenceGroupTabs" class="condolence-group-tabs"></div>
         <div id="condolenceSubGrid" class="condolence-subgrid"></div>
+      </div>
+
+      <!-- 회의 서브메뉴 (7개 항목) -->
+      <div id="meetingOptions" class="sub-panel meeting">
+        <span class="form-label meeting-panel-label">회의 종류</span>
+        <div id="meetingTypeGrid" class="meeting-type-grid"></div>
       </div>
 
       <!-- 저장 버튼: 주요 입력(제목·카테고리 옵션) 바로 아래 오른쪽 배치 -->
@@ -1829,7 +1849,7 @@
         hiddenMemos: 'kia_cal_hidden_memos_v1'
       };
 
-      var QUICK_CATS = ['특근', '연차', '월차', '조퇴', '잔업(O.T)', '생일', '조합활동', '경조휴가'];
+      var QUICK_CATS = ['특근', '연차', '월차', '조퇴', '잔업(O.T)', '생일', '조합활동', '경조휴가', '회의'];
       var STICKER_PALETTE = ['🎂', '🏥', '✈️', '🍻', '🚗', '💰', '📌', '❤️', '⚽', '🎁', '🏖️', '💊'];
       var MAX_STICKERS = 2;
       var UNION_ACTIVITIES = [
@@ -1839,6 +1859,7 @@
         '정기 대의원 선거',
         '집행부 이·취임식'
       ];
+      var MEETING_TYPES = ['그룹조회', '관리자회의', '부서장회의', '대표자회의', 'VIP회의', '파트장회의', '기타'];
       var CONDOLENCE_GROUPS = [
         { group: '결혼', items: [{ label: '본인', days: '10일' }, { label: '자녀', days: '4일' }, { label: '형제자매', days: '2일' }] },
         { group: '수연·고희', items: [{ label: '부모 수연', days: '1일' }, { label: '부모 고희', days: '2일' }] },
@@ -1872,6 +1893,7 @@
         '정기휴가': '#0D9488',
         '생일': '#DB2777',
         '기아·사내': '#059669',
+        '회의': '#4F46E5',
         '일반': '#334155'
       };
 
@@ -1905,6 +1927,7 @@
         editingId: null,
         selectedUnionActivity: '',
         selectedCondolenceGroup: '사망',
+        selectedMeetingType: '',
         items: [],
         stickers: {},
         hiddenMemos: {},
@@ -2661,6 +2684,7 @@
         if (state.filter === 'early') return it.category === '조퇴';
         if (state.filter === 'ot_hours') return it.category === '잔업(O.T)';
         if (state.filter === 'condolence_union') return it.category === '경조휴가' || it.category === '조합활동';
+        if (state.filter === 'meeting') return it.category === '회의';
         if (state.filter === 'bday_anniv') return it.category === '생일' || it.isAnniversary;
         return true;
       }
@@ -2802,6 +2826,7 @@
               else if (it.category === '조퇴') extra = ' early-leave-chip';
               else if (it.category === '잔업(O.T)') extra = ' ot-hours-chip';
               else if (it.category === '조합활동') extra = ' union-chip';
+              else if (it.category === '회의') extra = ' meeting-chip';
               chip.className = 'event-chip' + extra;
               if (!extra) chip.style.backgroundColor = CATEGORY_COLORS[it.category] || '#334155';
               chip.setAttribute('data-item-id', it.id);
@@ -2874,6 +2899,28 @@
         });
       }
 
+      function renderMeetingGrid() {
+        var el = document.getElementById('meetingTypeGrid');
+        if (!el) return;
+        el.innerHTML = '';
+        MEETING_TYPES.forEach(function (name) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'meeting-type-chip' + (state.selectedMeetingType === name ? ' active' : '');
+          b.setAttribute('data-meeting-type', name);
+          b.textContent = name;
+          b.addEventListener('click', function () {
+            state.selectedMeetingType = name;
+            document.getElementById('eventTitle').value = name === '기타' ? '회의' : name;
+            renderMeetingGrid();
+            if (name === '기타') {
+              try { document.getElementById('eventTitle').focus(); } catch (e) {}
+            }
+          });
+          el.appendChild(b);
+        });
+      }
+
       function renderCondolenceMenu() {
         var tabs = document.getElementById('condolenceGroupTabs');
         var sub = document.getElementById('condolenceSubGrid');
@@ -2911,9 +2958,11 @@
         document.getElementById('birthdayOptions').classList.toggle('open', cat === '생일');
         document.getElementById('unionOptions').classList.toggle('open', cat === '조합활동');
         document.getElementById('condolenceOptions').classList.toggle('open', cat === '경조휴가');
+        document.getElementById('meetingOptions').classList.toggle('open', cat === '회의');
         if (isHours) document.getElementById('hoursPanelLabel').textContent = cat + ' 시간 입력 (단위: 시간)';
         if (cat === '조합활동') renderUnionGrid();
         if (cat === '경조휴가') renderCondolenceMenu();
+        if (cat === '회의') renderMeetingGrid();
       }
 
       function openItemModal(dk, item) {
@@ -2929,6 +2978,14 @@
         document.getElementById('eventHoursInput').value = h;
         document.getElementById('eventHoursDirect').value = h;
         document.getElementById('eventMemo').value = item ? (item.memo || '') : '';
+        // 회의 서브메뉴 선택값 복원 (저장된 meetingType 우선, 없으면 제목으로 추정)
+        if (item && item.category === '회의') {
+          if (item.meetingType && MEETING_TYPES.indexOf(item.meetingType) !== -1) state.selectedMeetingType = item.meetingType;
+          else if (MEETING_TYPES.indexOf(item.title) !== -1) state.selectedMeetingType = item.title;
+          else state.selectedMeetingType = '';
+        } else {
+          state.selectedMeetingType = '';
+        }
         // 날짜별 스티커 선택 + 나만 보는 메모 불러오기 (달력 칸에는 표시 안 함)
         syncDateExtras(dateKey);
         renderQuickChips();
@@ -2977,7 +3034,7 @@
         var results = [];
         (state.items || []).forEach(function (it) {
           if (!it) return;
-          var hay = [it.title || '', it.startDate || '', it.category || '', it.memo || ''].join(' ').toLowerCase();
+          var hay = [it.title || '', it.startDate || '', it.category || '', it.meetingType || '', it.memo || ''].join(' ').toLowerCase();
           if (hay.indexOf(q) === -1) return;
           var k = (it.startDate || '') + '|' + (it.title || '') + '|' + (it.category || '');
           if (seenSearch[k]) return;
@@ -3254,6 +3311,7 @@
               hours: hrs,
               memo: document.getElementById('eventMemo').value.trim()
             };
+            if (cat === '회의') payload.meetingType = state.selectedMeetingType || '';
             if (state.editingId) {
               var idx = state.items.findIndex(function (x) { return x.id === state.editingId; });
               if (idx !== -1) state.items[idx] = payload;
