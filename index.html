@@ -446,6 +446,8 @@
     .event-chip.union-chip { background: #F3E8FF !important; color: #6B21A8 !important; border: 1px solid #C084FC; }
     .event-chip.meeting-chip { background: #EEF2FF !important; color: #3730A3 !important; border: 1px solid #A5B4FC; }
     .event-chip.anniversary-chip { background: #FEF3C7 !important; color: #B45309 !important; border: 1px solid #F59E0B; }
+    /* ⭐ 중요 일정: 달력 칸 강조 (다른 카테고리 색보다 우선) */
+    .event-chip.important-chip { background: #FFF1F2 !important; color: #B91C1C !important; border: 1.5px solid #DC2626 !important; font-weight: 900; box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.16); }
     .more-chip { font-size: 10px; font-weight: 800; color: #334155; padding-left: 2px; pointer-events: none; }
 
     .swipe-hint { padding: 6px 12px; font-size: 11px; font-weight: 700; color: #64748B; text-align: right; background: #F8FAFC; border-top: 1px solid var(--border); }
@@ -1051,13 +1053,12 @@
     }
     @keyframes searchHitFade { 0% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
 
-    /* ===== ✨ 그날 상세 보기 모달 (Day Detail) ===== */
-    .day-detail-box { max-width: 440px; -webkit-overflow-scrolling: touch; }
-    .day-detail-header { gap: 8px; align-items: flex-start; }
+    /* ===== ✨ 그날 상세 보기 모달 (Day Detail · 초간단) ===== */
+    .day-detail-box { max-width: 420px; -webkit-overflow-scrolling: touch; }
+    .day-detail-header { gap: 8px; align-items: center; }
     .day-detail-title {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
       gap: 5px;
       flex: 1 1 auto;
       min-width: 0;
@@ -1065,66 +1066,34 @@
       line-height: 1.4;
       word-break: break-word;
     }
-    .day-detail-lunar { font-size: 12px; font-weight: 800; color: #64748B; }
-    .day-detail-sep { color: #94A3B8; font-weight: 800; }
-    .day-detail-shift-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px 9px;
-      border-radius: 999px;
-      border: 1.5px solid #CBD5E1;
-      background: #F1F5F9;
-      color: #0F172A;
-      font-size: 11.5px;
-      font-weight: 900;
-      line-height: 1.5;
-      white-space: nowrap;
-    }
-    .day-detail-shift-badge.shift-night { background: #E2E8F0; border-color: #94A3B8; color: #1E293B; }
-    .day-detail-shift-badge.shift-off { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; }
 
     .day-detail-stickers {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       background: #F8FAFC;
     }
-    .day-detail-sticker-label { font-size: 11.5px; font-weight: 800; color: #64748B; }
-    .day-detail-sticker-emoji { font-size: 20px; line-height: 1; }
+    .day-detail-sticker-emoji { font-size: 17px; line-height: 1; }
 
-    .day-detail-events { display: flex; flex-direction: column; gap: 8px; }
+    .day-detail-events { display: flex; flex-direction: column; gap: 7px; }
     .day-detail-empty { font-size: 12.5px; font-weight: 700; color: #64748B; padding: 8px 2px; text-align: center; }
     .day-detail-event {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding: 10px 12px;
-      border-radius: 12px;
+      gap: 5px;
+      padding: 9px 11px;
+      border-radius: 11px;
       border: 1.5px solid var(--border);
       background: #F8FAFC;
     }
     .day-detail-event.anniversary { border-color: #FCD34D; background: #FFFBEB; }
-    .day-detail-event-head { display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
-    .day-detail-cat-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      padding: 2px 8px;
-      border-radius: 999px;
-      color: #FFFFFF;
-      font-size: 11px;
-      font-weight: 900;
-      line-height: 1.5;
-      white-space: nowrap;
-    }
+    .day-detail-event-head { display: flex; align-items: center; gap: 8px; }
     .day-detail-event-title {
-      flex: 1 1 120px;
+      flex: 1 1 auto;
       min-width: 0;
       font-size: 14px;
       font-weight: 900;
@@ -1137,7 +1106,7 @@
     .day-detail-edit-btn {
       flex-shrink: 0;
       margin-left: auto;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       border: 1.5px solid #CBD5E1;
       background: #FFFFFF;
@@ -1149,36 +1118,27 @@
       white-space: nowrap;
     }
     .day-detail-edit-btn:hover { background: #E2E8F0; }
-    .day-detail-event-meta { display: flex; flex-wrap: wrap; gap: 5px; }
-    .day-detail-meta-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: #FFFFFF;
-      color: #334155;
-      font-size: 11px;
+    .day-detail-event-time {
+      font-size: 12.5px;
       font-weight: 800;
-      line-height: 1.5;
+      line-height: 1.4;
+      color: #C2410C;
+      word-break: break-word;
     }
-    .day-detail-meta-tag.meeting-type { background: #EEF2FF; border-color: #A5B4FC; color: #3730A3; }
-    .day-detail-meta-tag.hours { background: #FFF7ED; border-color: #FDBA74; color: #C2410C; }
     .day-detail-event-memo {
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      color: #334155;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.55;
+      color: #334155;
       white-space: pre-wrap;
       word-break: break-word;
       overflow-wrap: anywhere;
     }
-    .day-detail-hidden { display: flex; flex-direction: column; gap: 5px; }
-    .day-detail-hidden-label { font-size: 12px; font-weight: 900; }
+    /* ⭐ 중요 일정: 상세 팝업 강조 */
+    .day-detail-event.important { border-color: #FCA5A5; background: #FEF2F2; }
+    .day-detail-event.important .day-detail-event-title { color: #DC2626; }
+    .day-detail-hidden { display: flex; flex-direction: column; gap: 3px; padding: 7px 10px; }
+    .day-detail-hidden-label { font-size: 11.5px; font-weight: 900; }
     .day-detail-hidden-text {
       font-size: 13px;
       font-weight: 700;
@@ -1188,8 +1148,35 @@
       word-break: break-word;
       overflow-wrap: anywhere;
     }
-    .day-detail-footer { justify-content: space-between; }
+    .day-detail-footer { justify-content: stretch; }
     .day-detail-footer .action-btn { flex: 1 1 0; text-align: center; }
+
+    /* ⭐ 중요 일정 토글 (일정 추가/수정 모달) */
+    .important-toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-right: auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.3;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .important-toggle-chip:hover { background: #F1F5F9; }
+    .important-toggle-chip.active,
+    .important-toggle-chip[aria-pressed="true"] {
+      background: #FEF2F2;
+      border-color: #DC2626;
+      color: #DC2626;
+      box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.18);
+    }
 
     @media (max-width: 680px) {
       .sticker-row { font-size: 13px; }
@@ -1279,6 +1266,7 @@
     html[data-theme="dark"] .event-chip.union-chip { background: #2E1A47 !important; color: #D8B4FE !important; border: 1px solid #9333EA; }
     html[data-theme="dark"] .event-chip.meeting-chip { background: #1E1B4B !important; color: #C7D2FE !important; border: 1px solid #6366F1; }
     html[data-theme="dark"] .event-chip.anniversary-chip { background: #3A2A0A !important; color: #FCD34D !important; border: 1px solid #B45309; }
+    html[data-theme="dark"] .event-chip.important-chip { background: #3B0A0A !important; color: #FCA5A5 !important; border: 1.5px solid #F87171 !important; box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.28); }
 
     html[data-theme="dark"] .swipe-hint { background: #111B2E; color: #94A3B8; }
     html[data-theme="dark"] .calendar-filter-bar { background: #0F172A; }
@@ -1388,24 +1376,22 @@
     html[data-theme="dark"] .search-result-item.hidden-memo-result:hover { background: #2A1C4A; }
     html[data-theme="dark"] .day-cell.search-hit::after { border-color: #FBBF24; }
     /* ✨ 그날 상세 보기 다크 테마 */
-    html[data-theme="dark"] .day-detail-lunar { color: #94A3B8; }
-    html[data-theme="dark"] .day-detail-sep { color: #64748B; }
-    html[data-theme="dark"] .day-detail-shift-badge { background: #1E293B; border-color: #3B4D68; color: #F1F5F9; }
-    html[data-theme="dark"] .day-detail-shift-badge.shift-night { background: #243247; border-color: #64748B; color: #E2E8F0; }
-    html[data-theme="dark"] .day-detail-shift-badge.shift-off { background: #33141C; border-color: #7F1D1D; color: #FDA4AF; }
     html[data-theme="dark"] .day-detail-stickers { background: #162033; border-color: #273449; }
-    html[data-theme="dark"] .day-detail-sticker-label { color: #94A3B8; }
     html[data-theme="dark"] .day-detail-event { background: #162033; border-color: #273449; }
     html[data-theme="dark"] .day-detail-event.anniversary { background: #2A2110; border-color: #B45309; }
     html[data-theme="dark"] .day-detail-event-title { color: #F1F5F9; }
     html[data-theme="dark"] .day-detail-edit-btn { background: #1E293B; border-color: #3B4D68; color: #F1F5F9; }
     html[data-theme="dark"] .day-detail-edit-btn:hover { background: #273449; }
-    html[data-theme="dark"] .day-detail-meta-tag { background: #1E293B; border-color: #3B4D68; color: #CBD5E1; }
-    html[data-theme="dark"] .day-detail-meta-tag.meeting-type { background: #1E1B4B; border-color: #4F46E5; color: #C7D2FE; }
-    html[data-theme="dark"] .day-detail-meta-tag.hours { background: #2B1A0C; border-color: #C2410C; color: #FDBA74; }
-    html[data-theme="dark"] .day-detail-event-memo { background: #0F172A; border-color: #273449; color: #CBD5E1; }
+    html[data-theme="dark"] .day-detail-event-time { color: #FDBA74; }
+    html[data-theme="dark"] .day-detail-event-memo { color: #CBD5E1; }
+    html[data-theme="dark"] .day-detail-event.important { background: #2A0F12; border-color: #B91C1C; }
+    html[data-theme="dark"] .day-detail-event.important .day-detail-event-title { color: #FCA5A5; }
     html[data-theme="dark"] .day-detail-empty { color: #94A3B8; }
     html[data-theme="dark"] .day-detail-hidden-text { color: #DDD6FE; }
+    html[data-theme="dark"] .important-toggle-chip { background: #1E293B; border-color: #3B4D68; color: #CBD5E1; }
+    html[data-theme="dark"] .important-toggle-chip:hover { background: #273449; }
+    html[data-theme="dark"] .important-toggle-chip.active,
+    html[data-theme="dark"] .important-toggle-chip[aria-pressed="true"] { background: #3B0A0A; border-color: #F87171; color: #FCA5A5; box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.28); }
   </style>
 </head>
 <body class="font-medium">
@@ -1824,8 +1810,9 @@
         <div id="meetingTypeGrid" class="meeting-type-grid"></div>
       </div>
 
-      <!-- 저장 버튼: 주요 입력(제목·카테고리 옵션) 바로 아래 오른쪽 배치 -->
+      <!-- ⭐ 중요 토글 + 저장 버튼: 주요 입력(제목·카테고리 옵션) 바로 아래 배치 -->
       <div class="mid-action-row">
+        <button type="button" id="importantToggleBtn" class="important-toggle-chip" aria-pressed="false" title="중요 일정으로 표시">⭐ 중요 일정</button>
         <button type="button" id="saveItemBtn" class="action-btn primary mid-save-btn">저장</button>
       </div>
 
@@ -1866,15 +1853,12 @@
     </div>
   </div>
 
-  <!-- 그날 상세 보기 모달 (Day Detail) -->
+  <!-- 그날 상세 보기 모달 (Day Detail · 초간단) -->
   <div id="dayDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="그날 상세 보기">
     <div class="modal-box day-detail-box">
       <div class="modal-header day-detail-header">
         <h3 id="dayDetailTitle" class="modal-title day-detail-title">
           <span id="dayDetailDateText"></span>
-          <span id="dayDetailLunarText" class="day-detail-lunar" style="display:none;"></span>
-          <span id="dayDetailShiftSep" class="day-detail-sep">·</span>
-          <span id="dayDetailShiftBadge" class="day-detail-shift-badge"></span>
         </h3>
         <button type="button" class="modal-close-btn" data-close="dayDetailModal" aria-label="상세 보기 닫기">✕</button>
       </div>
@@ -1889,7 +1873,6 @@
       </div>
 
       <div class="modal-footer day-detail-footer">
-        <button type="button" id="dayDetailShareBtn" class="action-btn">📤 이 날 공유</button>
         <button type="button" id="dayDetailAddBtn" class="action-btn primary">+ 일정 추가</button>
       </div>
     </div>
@@ -2570,6 +2553,10 @@
         var dt = parseDateKey(dk);
         return dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 (' + DAY_NAMES[dt.getDay()] + ')';
       }
+      function dayDetailDateLabel(dk) {
+        var dt = parseDateKey(dk);
+        return (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 (' + DAY_NAMES[dt.getDay()] + ')';
+      }
       function getPublicDayItems(dk) {
         var all = state.items.filter(function (it) { return itemMatchesDate(it, dk); });
         var anniv = getAnniversaryItemForDate(dk);
@@ -3015,17 +3002,20 @@
             visible.slice(0, 3).forEach(function (it) {
               var chip = document.createElement('button');
               chip.type = 'button';
+              var isImportant = it.important === true;
               var extra = '';
               if (it.isAnniversary) extra = ' anniversary-chip';
               else if (it.category === '조퇴') extra = ' early-leave-chip';
               else if (it.category === '잔업(O.T)') extra = ' ot-hours-chip';
               else if (it.category === '조합활동') extra = ' union-chip';
               else if (it.category === '회의') extra = ' meeting-chip';
+              if (isImportant) extra += ' important-chip';
               chip.className = 'event-chip' + extra;
               if (!extra) chip.style.backgroundColor = CATEGORY_COLORS[it.category] || '#334155';
               chip.setAttribute('data-item-id', it.id);
               chip.setAttribute('data-date', dk);
-              var txt = it.title;
+              if (isImportant) chip.setAttribute('data-important', '1');
+              var txt = (isImportant ? '⭐ ' : '') + it.title;
               if ((it.category === '조퇴' || it.category === '잔업(O.T)') && Number(it.hours) > 0) {
                 txt += ' ' + formatHours(it.hours);
               }
@@ -3159,6 +3149,13 @@
         if (cat === '회의') renderMeetingGrid();
       }
 
+      function setImportantToggle(on) {
+        var b = document.getElementById('importantToggleBtn');
+        if (!b) return;
+        b.classList.toggle('active', !!on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+
       function openItemModal(dk, item) {
         state.editingId = item ? item.id : null;
         var dateKey = item ? item.startDate : (dk || state.selectedDate);
@@ -3172,6 +3169,7 @@
         document.getElementById('eventHoursInput').value = h;
         document.getElementById('eventHoursDirect').value = h;
         document.getElementById('eventMemo').value = item ? (item.memo || '') : '';
+        setImportantToggle(item ? item.important === true : false);
         // 회의 서브메뉴 선택값 복원 (저장된 meetingType 우선, 없으면 제목으로 추정)
         if (item && item.category === '회의') {
           if (item.meetingType && MEETING_TYPES.indexOf(item.meetingType) !== -1) state.selectedMeetingType = item.meetingType;
@@ -3212,38 +3210,14 @@
       function renderDayDetail(dk) {
         try {
           var dateEl = document.getElementById('dayDetailDateText');
-          if (dateEl) dateEl.textContent = fullShareDate(dk);
+          if (dateEl) dateEl.textContent = dayDetailDateLabel(dk);
 
-          var lunar = solarToLunar(dk);
-          var lunarEl = document.getElementById('dayDetailLunarText');
-          if (lunarEl) {
-            if (lunar) {
-              lunarEl.textContent = '· 음력 ' + (lunar.isLeap ? '윤' : '') + lunar.month + '/' + lunar.day;
-              lunarEl.style.display = '';
-            } else {
-              lunarEl.textContent = '';
-              lunarEl.style.display = 'none';
-            }
-          }
-
-          var sh = getShiftInfo(dk);
-          var shiftLabel = sh.type === 'night' ? '야간' : (sh.type === 'off' ? '휴무' : '주간');
-          var shiftEl = document.getElementById('dayDetailShiftBadge');
-          if (shiftEl) {
-            shiftEl.textContent = shiftLabel;
-            shiftEl.className = 'day-detail-shift-badge shift-' + sh.type;
-          }
-
-          // 🎨 스티커 (공개 표시)
+          // 🎨 스티커 (공개 표시 · 라벨 없이 이모지만 콤팩트하게)
           var stickersEl = document.getElementById('dayDetailStickers');
           var dayStickers = getStickers(dk);
           if (stickersEl) {
             stickersEl.innerHTML = '';
             if (dayStickers.length) {
-              var lab = document.createElement('span');
-              lab.className = 'day-detail-sticker-label';
-              lab.textContent = '스티커';
-              stickersEl.appendChild(lab);
               dayStickers.forEach(function (em) {
                 var sEl = document.createElement('span');
                 sEl.className = 'day-detail-sticker-emoji';
@@ -3256,7 +3230,7 @@
             }
           }
 
-          // 📋 일정 목록 (메모 전문 표시 — 줄임 없음)
+          // 📋 일정 목록 (제목 · 시간/메모 전문 · 수정 버튼만 — 초간단)
           var eventsEl = document.getElementById('dayDetailEvents');
           if (eventsEl) {
             eventsEl.innerHTML = '';
@@ -3269,23 +3243,18 @@
             } else {
               dayItems.forEach(function (it) {
                 var isAnniv = !!it.isAnniversary;
+                var isImportant = !isAnniv && it.important === true;
                 var row = document.createElement('div');
-                row.className = 'day-detail-event' + (isAnniv ? ' anniversary' : '');
+                row.className = 'day-detail-event' + (isAnniv ? ' anniversary' : '') + (isImportant ? ' important' : '');
                 if (it.id) row.setAttribute('data-item-id', it.id);
+                if (isImportant) row.setAttribute('data-important', '1');
 
                 var head = document.createElement('div');
                 head.className = 'day-detail-event-head';
 
-                var badge = document.createElement('span');
-                badge.className = 'day-detail-cat-badge';
-                var catLabel = it.category || '일반';
-                badge.textContent = catLabel;
-                badge.style.backgroundColor = isAnniv ? '#B45309' : (CATEGORY_COLORS[catLabel] || '#334155');
-                head.appendChild(badge);
-
                 var titleEl = document.createElement('span');
                 titleEl.className = 'day-detail-event-title';
-                titleEl.textContent = it.title || '';
+                titleEl.textContent = (isImportant ? '⭐ ' : '') + (it.title || '');
                 head.appendChild(titleEl);
 
                 var editable = !isAnniv && (state.items || []).some(function (x) { return x && x.id === it.id; });
@@ -3294,7 +3263,7 @@
                   editBtn.type = 'button';
                   editBtn.className = 'day-detail-edit-btn';
                   editBtn.setAttribute('data-edit-id', it.id);
-                  editBtn.textContent = '✏️ 수정';
+                  editBtn.textContent = '수정';
                   editBtn.addEventListener('click', (function (item) {
                     return function () { editItemFromDayDetail(item); };
                   })(it));
@@ -3302,38 +3271,21 @@
                 }
                 row.appendChild(head);
 
-                var meta = document.createElement('div');
-                meta.className = 'day-detail-event-meta';
-                var hasMeta = false;
-                if (it.meetingType) {
-                  var mt = document.createElement('span');
-                  mt.className = 'day-detail-meta-tag meeting-type';
-                  mt.textContent = '회의 · ' + it.meetingType;
-                  meta.appendChild(mt);
-                  hasMeta = true;
-                }
+                // ⏱ 시간 (있는 경우에만 깔끔한 텍스트로)
                 var hrs = Number(it.hours) || 0;
                 if (hrs > 0) {
-                  var ht = document.createElement('span');
-                  ht.className = 'day-detail-meta-tag hours';
+                  var timeEl = document.createElement('div');
+                  timeEl.className = 'day-detail-event-time';
                   var hrsText = formatHours(hrs);
-                  if (it.category === '조퇴') ht.textContent = '조퇴 ' + hrsText;
-                  else if (it.category === '잔업(O.T)') ht.textContent = '잔업(O.T) ' + hrsText;
-                  else ht.textContent = '⏱ ' + hrsText;
-                  meta.appendChild(ht);
-                  hasMeta = true;
+                  if (it.category === '조퇴') timeEl.textContent = '조퇴 ' + hrsText;
+                  else if (it.category === '잔업(O.T)') timeEl.textContent = '잔업(O.T) ' + hrsText;
+                  else timeEl.textContent = '⏱ ' + hrsText;
+                  row.appendChild(timeEl);
                 }
-                if (it.repeatType === 'weekly' || it.repeatType === 'monthly' || it.repeatType === 'yearly') {
-                  var rt = document.createElement('span');
-                  rt.className = 'day-detail-meta-tag repeat';
-                  rt.textContent = (it.repeatType === 'weekly' ? '매주' : (it.repeatType === 'monthly' ? '매월' : '매년')) + ' 반복';
-                  meta.appendChild(rt);
-                  hasMeta = true;
-                }
-                if (hasMeta) row.appendChild(meta);
 
+                // 메모 전문 (휴일 기본 문구는 제외)
                 var memoText = it.memo == null ? '' : String(it.memo);
-                if (memoText.trim()) {
+                if (memoText.trim() && memoText.trim() !== '2027 달력 휴일') {
                   var memoEl = document.createElement('div');
                   memoEl.className = 'day-detail-event-memo';
                   memoEl.textContent = memoText;
@@ -3691,6 +3643,8 @@
             var cat = document.getElementById('eventCategory').value;
             var hrs = Number(document.getElementById('eventHoursInput').value || document.getElementById('eventHoursDirect').value) || 0;
             var calType = (document.querySelector('input[name="bdayCalType"]:checked') || {}).value || 'solar';
+            var impBtn = document.getElementById('importantToggleBtn');
+            var isImportant = !!(impBtn && impBtn.classList.contains('active'));
             var payload = {
               id: state.editingId || ('it-' + Date.now()),
               title: title,
@@ -3699,6 +3653,7 @@
               repeatType: document.getElementById('eventRepeat').value || 'none',
               calendarType: cat === '생일' ? calType : 'solar',
               hours: hrs,
+              important: isImportant,
               memo: document.getElementById('eventMemo').value.trim()
             };
             if (cat === '회의') payload.meetingType = state.selectedMeetingType || '';
@@ -3713,6 +3668,13 @@
             renderCalendar();
             showToast('저장되었습니다.');
           });
+
+          var importantToggleBtn = document.getElementById('importantToggleBtn');
+          if (importantToggleBtn) {
+            importantToggleBtn.addEventListener('click', function () {
+              setImportantToggle(!importantToggleBtn.classList.contains('active'));
+            });
+          }
 
           document.getElementById('deleteItemBtn').addEventListener('click', function () {
             if (!state.editingId) return;
@@ -4137,11 +4099,6 @@
             state.selectedDate = dk;
             renderCalendar();
             openItemModal(dk, null);
-          });
-          var dayDetailShareBtn = document.getElementById('dayDetailShareBtn');
-          if (dayDetailShareBtn) dayDetailShareBtn.addEventListener('click', function () {
-            var dk = state.dayDetailDate || state.selectedDate || TODAY_KEY;
-            shareOrCopy(fullShareDate(dk) + ' 일정', buildDayShareText(dk));
           });
           var confirmOkBtn = document.getElementById('confirmModalOkBtn');
           if (confirmOkBtn) confirmOkBtn.addEventListener('click', function () {
