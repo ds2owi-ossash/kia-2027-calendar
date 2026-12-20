@@ -1896,6 +1896,7 @@
         '회의': '#4F46E5',
         '일반': '#334155'
       };
+      var ALLOWED_CATEGORIES = Object.keys(CATEGORY_COLORS);
 
       // 오프라인 한국 음력 데이터 (2025~2028)
       var LUNAR_TABLE = {
@@ -3760,14 +3761,108 @@
         } catch (err) { console.error('bindEvents error:', err); }
       }
 
+      /* ============================================================
+         Kiamoon 공지 → 카렌더 1탭 담기 (?addNotice=1&date=...&title=...)
+         ============================================================ */
+      function isValidEventDateKey(dk) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dk || ''));
+        if (!m) return false;
+        var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+        var dt = new Date(y, mo - 1, d);
+        return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d;
+      }
+
+      function cleanNoticeQueryUrl() {
+        try {
+          if (window.history && typeof window.history.replaceState === 'function' && window.location) {
+            window.history.replaceState({}, '', window.location.pathname);
+          }
+        } catch (e) {}
+      }
+
+      function applyNoticeQueryParam() {
+        try {
+          if (typeof URLSearchParams !== 'function') return '';
+          if (!window.location || !window.location.search) return '';
+          var params = new URLSearchParams(window.location.search);
+          if (params.get('addNotice') !== '1') return '';
+
+          var date = String(params.get('date') || '').trim();
+          var title = String(params.get('title') || '').replace(/\s+/g, ' ').trim();
+          var rawTime = String(params.get('time') || '').trim();
+          var rawCategory = String(params.get('category') || '').trim();
+          var rawMemo = String(params.get('memo') || '').replace(/\r\n?/g, '\n').trim();
+
+          /* 새로고침으로 다시 실행되지 않도록 주소창의 쿼리 제거 */
+          cleanNoticeQueryUrl();
+
+          if (!isValidEventDateKey(date) || !title) return '';
+          if (title.length > 100) title = title.slice(0, 99) + '…';
+
+          var category = ALLOWED_CATEGORIES.indexOf(rawCategory) !== -1 ? rawCategory : '일반';
+
+          var timeStr = '';
+          var tm = /^(\d{1,2}):(\d{2})$/.exec(rawTime);
+          if (tm) {
+            var hh = parseInt(tm[1], 10), mm = parseInt(tm[2], 10);
+            if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) timeStr = pad2(hh) + ':' + pad2(mm);
+          }
+
+          var memo = rawMemo.length > 400 ? rawMemo.slice(0, 399) + '…' : rawMemo;
+          if (timeStr && memo.indexOf(timeStr) === -1) {
+            memo = '⏰ ' + timeStr + (memo ? ' · ' + memo : '');
+          }
+
+          /* 해당 연/월/일로 달력 이동 및 선택·강조 */
+          var dt = parseDateKey(date);
+          state.year = dt.getFullYear();
+          state.month = dt.getMonth();
+          state.selectedDate = date;
+          state.highlightDate = date;
+          setTimeout(function () {
+            if (state.highlightDate === date) {
+              state.highlightDate = '';
+              renderCalendar();
+            }
+          }, 2600);
+
+          var exists = state.items.some(function (ev) {
+            return ev && ev.startDate === date && ev.title === title;
+          });
+          if (exists) return '이미 카렌더에 등록된 공지예요!';
+
+          var newItem = {
+            id: 'notice-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            title: title,
+            startDate: date,
+            category: category,
+            repeatType: 'none',
+            calendarType: 'solar',
+            hours: 0,
+            memo: memo
+          };
+          if (category === '회의') {
+            newItem.meetingType = MEETING_TYPES.indexOf(title) !== -1 ? title : '';
+          }
+          state.items.push(newItem);
+          saveItems();
+
+          return 'Kiamoon 공지를 카렌더에 추가했어요!';
+        } catch (e) {
+          return '';
+        }
+      }
+
       function init() {
         try {
           loadState();
           applyTheme(state.theme, false);
           applyFontSize(state.fontSize);
           bindEvents();
+          var noticeMsg = applyNoticeQueryParam();
           renderCalendar();
           checkAnniversaryAlarm();
+          if (noticeMsg) showToast(noticeMsg);
         } catch (err) { console.error('init error:', err); }
       }
 
