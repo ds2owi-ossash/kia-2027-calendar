@@ -982,6 +982,25 @@
     .mid-save-btn { min-width: 96px; padding: 9px 24px; font-size: 14px; font-weight: 900; border-radius: 12px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16); }
     .mid-save-btn:hover { background: #1E293B; border-color: #1E293B; }
     .mid-save-btn:active { transform: scale(0.98); }
+    /* ✏️ v13: 수정 모달 안 '＋ 일정 추가' — 다른 색 고대비 버튼 (같은 날짜에 일정 하나 더) */
+    .edit-add-row { display: none; }
+    .edit-add-row.show { display: flex; }
+    .edit-add-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 2px solid #166534;
+      background: #16A34A;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 5px 14px rgba(22, 163, 74, 0.35);
+    }
+    .edit-add-btn:hover { background: #15803D; border-color: #14532D; }
+    .edit-add-btn:active { transform: scale(0.98); }
 
     .share-option {
       display: flex;
@@ -1758,8 +1777,8 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="eventTitle">제목 (수기 입력)</label>
-        <input type="text" id="eventTitle" class="form-control" placeholder="일정 제목을 입력하세요" autocomplete="off" />
+        <label class="form-label" for="eventTitle">제목 (비워 두면 분류명 자동 저장)</label>
+        <input type="text" id="eventTitle" class="form-control" placeholder="일정 제목 (비워 두면 선택한 분류명으로 저장)" autocomplete="off" />
       </div>
 
       <!-- 조퇴 / 잔업(O.T) 시간 입력 패널 -->
@@ -1816,6 +1835,11 @@
         <button type="button" id="saveItemBtn" class="action-btn primary mid-save-btn">저장</button>
       </div>
 
+      <!-- ✏️ 일정 수정 중일 때만 보이는 고대비 '＋ 일정 추가' 버튼 -->
+      <div id="editAddRow" class="edit-add-row">
+        <button type="button" id="editAddAnotherBtn" class="edit-add-btn">＋ 일정 추가</button>
+      </div>
+
       <div class="form-row">
         <div class="form-group">
           <label class="form-label" for="eventRepeat">반복</label>
@@ -1848,6 +1872,7 @@
 
       <div class="modal-footer between">
         <button type="button" id="deleteItemBtn" class="pill-mini-btn danger" style="padding:7px 14px;visibility:hidden;">삭제</button>
+        <button type="button" id="editDayListBtn" class="action-btn" style="display:none;">📋 이 날 일정</button>
         <button type="button" class="action-btn" data-close="itemModal">취소</button>
       </div>
     </div>
@@ -3159,8 +3184,23 @@
       function openItemModal(dk, item) {
         state.editingId = item ? item.id : null;
         var dateKey = item ? item.startDate : (dk || state.selectedDate);
-        document.getElementById('itemModalTitle').textContent = item ? '일정 수정' : '일정 추가';
-        document.getElementById('deleteItemBtn').style.visibility = item ? 'visible' : 'hidden';
+        var isEdit = !!item;
+        document.getElementById('itemModalTitle').textContent = isEdit ? '일정 수정' : '일정 추가';
+        document.getElementById('deleteItemBtn').style.visibility = isEdit ? 'visible' : 'hidden';
+        // ✏️ v13: 수정 중일 때만 고대비 '＋ 일정 추가' 버튼 표시
+        var editAddRow = document.getElementById('editAddRow');
+        if (editAddRow) editAddRow.classList.toggle('show', isEdit);
+        // 같은 날 일정이 2개 이상이면 전체 목록(상세)으로 갈 수 있는 버튼 표시
+        var dayListBtn = document.getElementById('editDayListBtn');
+        if (dayListBtn) {
+          var dayEventCount = isEdit ? getDayDetailItems(dateKey).filter(function (x) { return !x.isAnniversary; }).length : 0;
+          if (isEdit && dayEventCount > 1) {
+            dayListBtn.style.display = '';
+            dayListBtn.textContent = '📋 이 날 일정 ' + dayEventCount + '개';
+          } else {
+            dayListBtn.style.display = 'none';
+          }
+        }
         document.getElementById('eventDateInput').value = dateKey;
         document.getElementById('eventTitle').value = item ? (item.title || '') : '';
         document.getElementById('eventCategory').value = item ? (item.category || '일반') : '일반';
@@ -3182,7 +3222,10 @@
         syncDateExtras(dateKey);
         renderQuickChips();
         toggleSubPanels();
+        // 모달을 열 때마다 맨 위(제목·날짜)부터 보이도록 스크롤 초기화
         document.getElementById('itemModal').classList.add('open');
+        var itemModalBox = document.querySelector('#itemModal .modal-box');
+        if (itemModalBox) itemModalBox.scrollTop = 0;
       }
 
       /* ===== ✨ 그날 상세 보기 모달 (Day Detail) ===== */
@@ -3205,6 +3248,19 @@
         if (getHiddenMemo(dk)) return true;
         if (getStickers(dk).length > 0) return true;
         return false;
+      }
+
+      // v13: 날짜 칸에 실제로 보이는(필터 통과) 수정 가능한 일정 목록 — 날짜 칸 어디를 눌러도 이 일정의 수정 창을 엽니다
+      function getVisibleEditableItemsForDate(dk) {
+        var seen = {};
+        return (state.items || []).filter(function (it) {
+          if (!it || !itemMatchesDate(it, dk)) return false;
+          if (!passesFilter(it)) return false;
+          var k = dk + '|' + (it.title || '') + '|' + (it.category || '');
+          if (seen[k]) return false;
+          seen[k] = true;
+          return true;
+        });
       }
 
       function renderDayDetail(dk) {
@@ -3524,28 +3580,34 @@
             if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) changeMonth(dx < 0 ? 1 : -1);
           });
           gridEl.addEventListener('click', function (e) {
+            var cell = e.target.closest('.day-cell');
+            if (!cell) return;
+            var cellDk = cell.getAttribute('data-date');
             var chip = e.target.closest('.event-chip');
             if (chip) {
               e.stopPropagation();
               var id = chip.getAttribute('data-item-id');
-              var dk = chip.getAttribute('data-date');
+              var dk = chip.getAttribute('data-date') || cellDk;
               if (id === '__join_anniv__') {
                 document.getElementById('openJoinDateModalBtn').click();
                 return;
               }
               var it = state.items.find(function (x) { return x.id === id; });
-              if (it) openItemModal(dk, it);
-              return;
+              if (it) {
+                state.selectedDate = dk;
+                renderCalendar();
+                openItemModal(dk, it);
+                return;
+              }
             }
-            var cell = e.target.closest('.day-cell');
-            if (cell) {
-              var cellDk = cell.getAttribute('data-date');
-              state.selectedDate = cellDk;
-              renderCalendar();
-              // ✨ 그날 내용(일정·기념일·숨김 메모·스티커)이 있으면 상세 보기 창 먼저, 완전히 빈 날은 바로 추가 창
-              if (dateHasDetailContent(cellDk)) openDayDetailModal(cellDk);
-              else openItemModal(cellDk, null);
-            }
+            state.selectedDate = cellDk;
+            renderCalendar();
+            // ✨ v13: 날짜 칸 어디를 눌러도 그 날 일정이 있으면 바로 '일정 수정' 창
+            var dayEvents = getVisibleEditableItemsForDate(cellDk);
+            if (dayEvents.length) { openItemModal(cellDk, dayEvents[0]); return; }
+            // 일정은 없지만 기념일·숨김 메모·스티커가 있으면 상세 보기, 완전히 빈 날은 바로 추가 창
+            if (dateHasDetailContent(cellDk)) openDayDetailModal(cellDk);
+            else openItemModal(cellDk, null);
           });
 
           document.getElementById('openSearchModalBtn').addEventListener('click', function () {
@@ -3621,6 +3683,7 @@
           document.getElementById('saveItemBtn').addEventListener('click', function () {
             var dk = document.getElementById('eventDateInput').value.trim();
             var title = document.getElementById('eventTitle').value.trim();
+            var cat = document.getElementById('eventCategory').value;
             var hmEl = document.getElementById('hiddenMemoInput');
             var hiddenText = hmEl ? hmEl.value : '';
             if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) {
@@ -3629,8 +3692,11 @@
             // 👁️ 나만 보는 메모는 날짜 단위로 저장 (달력·공유·그림저장에는 사용되지 않음)
             var prevHiddenText = getHiddenMemo(dk);
             setHiddenMemo(dk, hiddenText);
+            // ✏️ v13: 제목이 비어 있으면 선택한 분류명으로 자동 입력 (회의는 선택한 회의 종류 우선)
             if (!title) {
-              if (!state.editingId && (hiddenText.trim() || prevHiddenText.trim() || getStickers(dk).length)) {
+              var hasExtras = !!(hiddenText.trim() || prevHiddenText.trim() || getStickers(dk).length);
+              if (!state.editingId && (!cat || cat === '일반') && hasExtras) {
+                // 분류를 따로 고르지 않고 숨김 메모·스티커만 저장하는 기존 흐름 유지
                 document.getElementById('itemModal').classList.remove('open');
                 renderCalendar();
                 if (hiddenText.trim()) showToast('나만 보는 메모를 저장했어요');
@@ -3638,9 +3704,17 @@
                 else showToast('스티커를 저장했어요');
                 return;
               }
+              if (cat) {
+                title = cat;
+                if (cat === '회의' && state.selectedMeetingType) {
+                  title = state.selectedMeetingType === '기타' ? '회의' : state.selectedMeetingType;
+                }
+                document.getElementById('eventTitle').value = title;
+              }
+            }
+            if (!title) {
               showToast('날짜(YYYY-MM-DD)와 제목을 입력하세요.'); return;
             }
-            var cat = document.getElementById('eventCategory').value;
             var hrs = Number(document.getElementById('eventHoursInput').value || document.getElementById('eventHoursDirect').value) || 0;
             var calType = (document.querySelector('input[name="bdayCalType"]:checked') || {}).value || 'solar';
             var impBtn = document.getElementById('importantToggleBtn');
@@ -4100,6 +4174,24 @@
             renderCalendar();
             openItemModal(dk, null);
           });
+          // ✏️ v13: 수정 모달의 고대비 '＋ 일정 추가' → 같은 날짜의 일정 추가 모드로 전환
+          var editAddAnotherBtn = document.getElementById('editAddAnotherBtn');
+          if (editAddAnotherBtn) editAddAnotherBtn.addEventListener('click', function () {
+            var dk = document.getElementById('eventDateInput').value.trim();
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) dk = state.selectedDate || TODAY_KEY;
+            state.selectedDate = dk;
+            renderCalendar();
+            openItemModal(dk, null);
+            document.getElementById('eventDateInput').value = dk;
+          });
+          // 여러 일정이 있는 날: 수정 모달에서 '이 날 일정 N개' → 상세 목록(일정별 수정 버튼)으로 이동
+          var editDayListBtn = document.getElementById('editDayListBtn');
+          if (editDayListBtn) editDayListBtn.addEventListener('click', function () {
+            var dk = document.getElementById('eventDateInput').value.trim();
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) dk = state.selectedDate || TODAY_KEY;
+            document.getElementById('itemModal').classList.remove('open');
+            openDayDetailModal(dk);
+          });
           var confirmOkBtn = document.getElementById('confirmModalOkBtn');
           if (confirmOkBtn) confirmOkBtn.addEventListener('click', function () {
             var cb = confirmModalCallback;
@@ -4214,6 +4306,140 @@
         }
       }
 
+      /* ============================================================
+         기아공지 출근기록부 → 카렌더 일괄 반영
+         (?syncAttendance=1&data=Base64UTF8([["YYYY-MM-DD","항목","사유"],...]))
+         ============================================================ */
+      var ATTENDANCE_CATEGORY_MAP = {
+        '년차': '연차',
+        '연차': '연차',
+        '월차': '월차',
+        '특근': '특근',
+        '조퇴': '조퇴',
+        '힐링휴가': '정기휴가',
+        '의무휴': '정기휴가',
+        '대휴': '정기휴가',
+        '경조': '경조휴가',
+        '조합파견': '조합활동',
+        '회의유급': '회의',
+        '검진': '기아·사내',
+        '출장': '기아·사내',
+        '파견': '기아·사내',
+        '교육': '기아·사내',
+        '훈련': '기아·사내',
+        '공가': '기아·사내',
+        '보건': '기아·사내',
+        '장기근속': '일반',
+        '근무면제': '일반',
+        '육아휴직': '일반',
+        '휴직/결근': '일반',
+        '산재': '일반',
+        '공상': '일반',
+        '병가': '일반',
+        '기타': '일반'
+      };
+
+      function decodeBase64Utf8(raw) {
+        try {
+          var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+          var clean = String(raw || '').replace(/[^A-Za-z0-9+/=_-]/g, '').replace(/-/g, '+').replace(/_/g, '/');
+          var bytes = [];
+          var buffer = 0, bits = 0;
+          for (var i = 0; i < clean.length; i++) {
+            var ch = clean.charAt(i);
+            if (ch === '=') break;
+            var v = chars.indexOf(ch);
+            if (v < 0) continue;
+            buffer = (buffer << 6) | v;
+            bits += 6;
+            if (bits >= 8) { bits -= 8; bytes.push((buffer >> bits) & 0xFF); }
+          }
+          var out = '';
+          for (i = 0; i < bytes.length;) {
+            var b0 = bytes[i++];
+            if (b0 < 0x80) out += String.fromCharCode(b0);
+            else if (b0 >= 0xC0 && b0 < 0xE0 && i < bytes.length) {
+              var b1 = bytes[i++];
+              out += String.fromCharCode(((b0 & 0x1F) << 6) | (b1 & 0x3F));
+            } else if (b0 >= 0xE0 && b0 < 0xF0 && i + 1 < bytes.length) {
+              var b1e = bytes[i++], b2e = bytes[i++];
+              out += String.fromCharCode(((b0 & 0x0F) << 12) | ((b1e & 0x3F) << 6) | (b2e & 0x3F));
+            } else if (b0 >= 0xF0 && i + 2 < bytes.length) {
+              var b1f = bytes[i++], b2f = bytes[i++], b3f = bytes[i++];
+              var cp = ((b0 & 0x07) << 18) | ((b1f & 0x3F) << 12) | ((b2f & 0x3F) << 6) | (b3f & 0x3F);
+              cp -= 0x10000;
+              out += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 0x3FF));
+            }
+          }
+          return out;
+        } catch (e) { return ''; }
+      }
+
+      function applyAttendanceQueryParam() {
+        try {
+          if (typeof URLSearchParams !== 'function') return '';
+          if (!window.location || !window.location.search) return '';
+          var params = new URLSearchParams(window.location.search);
+          if (params.get('syncAttendance') !== '1') return '';
+          var rawData = params.get('data') || '';
+          cleanNoticeQueryUrl();
+          var json = decodeBase64Utf8(rawData);
+          if (!json) return '';
+          var list = JSON.parse(json);
+          if (!Array.isArray(list)) return '';
+
+          var added = 0, skipped = 0, firstDate = '';
+          for (var i = 0; i < list.length && i < 400; i++) {
+            var row = list[i];
+            if (!Array.isArray(row) || row.length < 2) continue;
+            var date = String(row[0] || '').trim();
+            var status = String(row[1] || '').replace(/\s+/g, ' ').trim();
+            var memo = String(row[2] == null ? '' : row[2]).replace(/\r\n?/g, '\n').trim();
+            if (!isValidEventDateKey(date) || !status) continue;
+            if (status.length > 30) status = status.slice(0, 30);
+            var title = status;
+            var category = ATTENDANCE_CATEGORY_MAP[status] || '일반';
+            if (ALLOWED_CATEGORIES.indexOf(category) === -1) category = '일반';
+            if (memo.length > 400) memo = memo.slice(0, 399) + '…';
+            var exists = state.items.some(function (ev) {
+              return ev && ev.startDate === date && ev.title === title && (ev.category === category || !ev.category);
+            });
+            if (exists) { skipped++; continue; }
+            state.items.push({
+              id: 'att-' + Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2, 6),
+              title: title,
+              startDate: date,
+              category: category,
+              repeatType: 'none',
+              calendarType: 'solar',
+              hours: 0,
+              memo: memo
+            });
+            added++;
+            if (!firstDate) firstDate = date;
+          }
+          if (added > 0) {
+            saveItems();
+            var dt = parseDateKey(firstDate);
+            state.year = dt.getFullYear();
+            state.month = dt.getMonth();
+            state.selectedDate = firstDate;
+            state.highlightDate = firstDate;
+            setTimeout(function () {
+              if (state.highlightDate === firstDate) {
+                state.highlightDate = '';
+                renderCalendar();
+              }
+            }, 2600);
+            return '출근기록부 ' + added + '건을 카렌더에 추가했어요!' + (skipped > 0 ? ' (중복 ' + skipped + '건 건너뜀)' : '');
+          }
+          if (skipped > 0) return '이미 카렌더에 등록된 출근 일정이에요! (중복 ' + skipped + '건)';
+          return '';
+        } catch (e) {
+          return '';
+        }
+      }
+
       function init() {
         try {
           loadState();
@@ -4221,9 +4447,11 @@
           applyFontSize(state.fontSize);
           bindEvents();
           var noticeMsg = applyNoticeQueryParam();
+          var attendanceMsg = applyAttendanceQueryParam();
           renderCalendar();
           checkAnniversaryAlarm();
           if (noticeMsg) showToast(noticeMsg);
+          else if (attendanceMsg) showToast(attendanceMsg);
         } catch (err) { console.error('init error:', err); }
       }
 
