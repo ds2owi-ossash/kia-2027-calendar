@@ -1411,6 +1411,132 @@
     html[data-theme="dark"] .important-toggle-chip:hover { background: #273449; }
     html[data-theme="dark"] .important-toggle-chip.active,
     html[data-theme="dark"] .important-toggle-chip[aria-pressed="true"] { background: #3B0A0A; border-color: #F87171; color: #FCA5A5; box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.28); }
+
+    /* =====================================================================
+       📢 v14: 기아공지 바로가기 (자매 앱 kiamoon-notice · 상단 강조 배너 링크)
+       ===================================================================== */
+    .kiamoon-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      box-sizing: border-box;
+      min-width: 0;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 52%, #0EA5E9 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.30);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+    .kiamoon-link:hover { filter: brightness(1.07); }
+    .kiamoon-link:active { transform: scale(0.985); }
+    .kiamoon-link:focus-visible { outline: 2px solid #0EA5E9; outline-offset: 2px; }
+    .kiamoon-link-label {
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
+    }
+    .kiamoon-link-sub {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #DBEAFE;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .kiamoon-link-arrow {
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1;
+      margin-top: -1px;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .kiamoon-link {
+      border-color: rgba(96, 165, 250, 0.55);
+      background: linear-gradient(135deg, #1E40AF 0%, #2563EB 55%, #0369A1 100%);
+      box-shadow: 0 3px 12px rgba(2, 6, 23, 0.55);
+    }
+    html[data-theme="dark"] .kiamoon-link-sub { color: #BFDBFE; }
+
+    /* ===== v14: 24절기 배지 (달력 칸 · 그날 상세 · 일정 수정 헤더) ===== */
+    .solar-term-row {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-top: 1px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .solar-term-chip {
+      display: inline-block;
+      padding: 1px 4px;
+      border-radius: 4px;
+      border: 1px solid #FDBA74;
+      background: #FFF7ED;
+      color: #C2410C;
+      font-size: 8.5px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    .solar-term-chip.detail-term {
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .solar-term-chip.modal-term {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .day-cell.other-month .solar-term-chip { opacity: 0.45; }
+    html[data-theme="dark"] .solar-term-chip { background: #3A2410; border-color: #C2410C; color: #FDBA74; }
+
+    /* ===== v14: 일정 수정 모달 상단 삭제 버튼 (스크롤 없이 바로 삭제) ===== */
+    .item-modal-header { gap: 8px; }
+    .item-modal-title-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .item-modal-head-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .top-delete-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 30px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #991B1B;
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.32);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+    .top-delete-btn:hover { background: #B91C1C; border-color: #7F1D1D; }
+    .top-delete-btn:active { transform: scale(0.96); }
+    html[data-theme="dark"] .top-delete-btn { background: #DC2626; border-color: #FCA5A5; color: #FFFFFF; box-shadow: 0 2px 10px rgba(220, 38, 38, 0.45); }
+
+    @media (max-width: 680px) {
+      .kiamoon-link { padding: 7px 11px; }
+      .kiamoon-link-label { font-size: 13px; }
+      .kiamoon-link-sub { font-size: 10.5px; }
+    }
   </style>
 </head>
 <body class="font-medium">
@@ -1434,6 +1560,12 @@
         <button type="button" id="openSettingsModalBtn" class="header-settings-btn" title="설정">⚙️ 설정</button>
         <button type="button" id="themeToggleBtn" class="pill-mini-btn theme-toggle" title="블랙 화면으로 전환" aria-label="화면 테마 전환" aria-pressed="false">🌙 블랙</button>
       </div>
+      <!-- v14: 📢 기아공지 바로가기 (자매 앱 kiamoon-notice) -->
+      <a id="kiamoonLink" class="kiamoon-link" href="https://ds2owi-ossash.github.io/kiamoon-notice/" target="_blank" rel="noopener noreferrer" title="기아공지 열기 (공지 · 회의록 · 출근부)" aria-label="기아공지 새 창으로 열기">
+        <span class="kiamoon-link-label">📢 기아공지</span>
+        <span class="kiamoon-link-sub">공지 · 회의록 · 출근부</span>
+        <span class="kiamoon-link-arrow" aria-hidden="true">›</span>
+      </a>
     </header>
 
     <!-- 2. 입사기념일 알람 인앱 배너 -->
@@ -1737,9 +1869,16 @@
   <!-- 일정 추가/수정 모달 -->
   <div id="itemModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="itemModalTitle" class="modal-title">일정 추가</h3>
-        <button type="button" class="modal-close-btn" data-close="itemModal">×</button>
+      <div class="modal-header item-modal-header">
+        <div class="item-modal-title-wrap">
+          <h3 id="itemModalTitle" class="modal-title">일정 추가</h3>
+          <span id="itemModalSolarTerm" class="solar-term-chip modal-term" style="display:none;"></span>
+        </div>
+        <div class="item-modal-head-right">
+          <!-- v14: 삭제 버튼을 맨 위 헤더로 이동 (수정 중일 때만 보임) -->
+          <button type="button" id="deleteItemBtn" class="top-delete-btn" style="visibility:hidden;" title="이 일정 삭제" aria-label="이 일정 삭제">🗑 삭제</button>
+          <button type="button" class="modal-close-btn" data-close="itemModal">×</button>
+        </div>
       </div>
 
       <div class="form-group">
@@ -1870,8 +2009,7 @@
         <button type="button" id="shareDayBtn" class="action-btn share-day-btn">📤 이 날 일정 공유 (카톡용)</button>
       </div>
 
-      <div class="modal-footer between">
-        <button type="button" id="deleteItemBtn" class="pill-mini-btn danger" style="padding:7px 14px;visibility:hidden;">삭제</button>
+      <div class="modal-footer">
         <button type="button" id="editDayListBtn" class="action-btn" style="display:none;">📋 이 날 일정</button>
         <button type="button" class="action-btn" data-close="itemModal">취소</button>
       </div>
@@ -1884,6 +2022,7 @@
       <div class="modal-header day-detail-header">
         <h3 id="dayDetailTitle" class="modal-title day-detail-title">
           <span id="dayDetailDateText"></span>
+          <span id="dayDetailSolarTerm" class="solar-term-chip detail-term" style="display:none;"></span>
         </h3>
         <button type="button" class="modal-close-btn" data-close="dayDetailModal" aria-label="상세 보기 닫기">✕</button>
       </div>
@@ -2105,6 +2244,25 @@
         2027: { newYear: '2027-02-07', leapMonth: 0, days: [29,30,30,29,29,30,29,29,30,29,30,30] },
         2028: { newYear: '2028-01-26', leapMonth: 5, days: [30,29,30,29,30,29,29,30,29,30,29,30,30] }
       };
+
+      // v14: 24절기 (2026~2027 · 한국천문연구원 달력자료, 한국 표준시 기준 날짜)
+      var SOLAR_TERMS = {
+        // 2026
+        '2026-01-05': '소한', '2026-01-20': '대한', '2026-02-04': '입춘', '2026-02-19': '우수',
+        '2026-03-05': '경칩', '2026-03-20': '춘분', '2026-04-05': '청명', '2026-04-20': '곡우',
+        '2026-05-05': '입하', '2026-05-21': '소만', '2026-06-06': '망종', '2026-06-21': '하지',
+        '2026-07-07': '소서', '2026-07-23': '대서', '2026-08-07': '입추', '2026-08-23': '처서',
+        '2026-09-07': '백로', '2026-09-23': '추분', '2026-10-08': '한로', '2026-10-23': '상강',
+        '2026-11-07': '입동', '2026-11-22': '소설', '2026-12-07': '대설', '2026-12-22': '동지',
+        // 2027
+        '2027-01-05': '소한', '2027-01-20': '대한', '2027-02-04': '입춘', '2027-02-19': '우수',
+        '2027-03-06': '경칩', '2027-03-21': '춘분', '2027-04-05': '청명', '2027-04-20': '곡우',
+        '2027-05-06': '입하', '2027-05-21': '소만', '2027-06-06': '망종', '2027-06-21': '하지',
+        '2027-07-07': '소서', '2027-07-23': '대서', '2027-08-08': '입추', '2027-08-23': '처서',
+        '2027-09-08': '백로', '2027-09-23': '추분', '2027-10-08': '한로', '2027-10-24': '상강',
+        '2027-11-08': '입동', '2027-11-22': '소설', '2027-12-07': '대설', '2027-12-22': '동지'
+      };
+      function getSolarTerm(dk) { return SOLAR_TERMS[dk] || ''; }
 
       var now = new Date();
       var TODAY_KEY = fmtDateKey(now.getFullYear(), now.getMonth(), now.getDate());
@@ -2997,6 +3155,18 @@
             top.appendChild(badges);
             cell.appendChild(top);
 
+            // 🗓️ v14: 24절기 (그날이 절기일 때만 작은 배지로 표시)
+            var solarTerm = getSolarTerm(dk);
+            if (solarTerm) {
+              var termRow = document.createElement('div');
+              termRow.className = 'solar-term-row';
+              var termChip = document.createElement('span');
+              termChip.className = 'solar-term-chip';
+              termChip.textContent = solarTerm;
+              termRow.appendChild(termChip);
+              cell.appendChild(termRow);
+            }
+
             // 🎨 날짜 스티커 (공개 표시 — 숨김 메모는 여기에 절대 렌더링하지 않음)
             var dayStickers = getStickers(dk);
             if (dayStickers.length) {
@@ -3181,6 +3351,15 @@
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       }
 
+      // v14: 일정 추가/수정 모달 헤더의 24절기 배지
+      function renderItemModalSolarTerm(dk) {
+        var el = document.getElementById('itemModalSolarTerm');
+        if (!el) return;
+        var term = getSolarTerm(String(dk || '').trim());
+        if (term) { el.textContent = term; el.style.display = ''; }
+        else { el.textContent = ''; el.style.display = 'none'; }
+      }
+
       function openItemModal(dk, item) {
         state.editingId = item ? item.id : null;
         var dateKey = item ? item.startDate : (dk || state.selectedDate);
@@ -3202,6 +3381,7 @@
           }
         }
         document.getElementById('eventDateInput').value = dateKey;
+        renderItemModalSolarTerm(dateKey);
         document.getElementById('eventTitle').value = item ? (item.title || '') : '';
         document.getElementById('eventCategory').value = item ? (item.category || '일반') : '일반';
         document.getElementById('eventRepeat').value = item ? (item.repeatType || 'none') : 'none';
@@ -3267,6 +3447,13 @@
         try {
           var dateEl = document.getElementById('dayDetailDateText');
           if (dateEl) dateEl.textContent = dayDetailDateLabel(dk);
+          // 🗓️ v14: 그날이 24절기면 날짜 옆에 배지 표시
+          var detailTermEl = document.getElementById('dayDetailSolarTerm');
+          if (detailTermEl) {
+            var detailTerm = getSolarTerm(dk);
+            if (detailTerm) { detailTermEl.textContent = detailTerm; detailTermEl.style.display = ''; }
+            else { detailTermEl.textContent = ''; detailTermEl.style.display = 'none'; }
+          }
 
           // 🎨 스티커 (공개 표시 · 라벨 없이 이모지만 콤팩트하게)
           var stickersEl = document.getElementById('dayDetailStickers');
@@ -3624,6 +3811,7 @@
           document.getElementById('eventDateInput').addEventListener('change', function (e) {
             var v = String(e.target.value || '').trim();
             if (/^\d{4}-\d{2}-\d{2}$/.test(v)) syncDateExtras(v);
+            renderItemModalSolarTerm(v);
           });
 
           document.querySelectorAll('.filter-tab').forEach(function (tab) {
