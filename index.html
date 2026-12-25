@@ -148,6 +148,18 @@
     .user-name-text.visible,
     .user-tenure-text.visible { display: inline; }
 
+    .user-age-text {
+      display: none;
+      font-size: 14px;
+      font-weight: 800;
+      background: transparent;
+      border: none;
+      padding: 0;
+      white-space: nowrap;
+      color: #B45309;
+    }
+    .user-age-text.visible { display: inline; }
+
     /* 기아 엠블럼: 헤더 가장 오른쪽 끝, 배경/테두리/패딩 없음, 원본 비율 유지 */
     .kia-emblem-wrap {
       display: none;
@@ -446,6 +458,8 @@
     .event-chip.union-chip { background: #F3E8FF !important; color: #6B21A8 !important; border: 1px solid #C084FC; }
     .event-chip.meeting-chip { background: #EEF2FF !important; color: #3730A3 !important; border: 1px solid #A5B4FC; }
     .event-chip.anniversary-chip { background: #FEF3C7 !important; color: #B45309 !important; border: 1px solid #F59E0B; }
+    /* v15: 생일 칩은 글자를 조금 좁혀 '이름 생일'이 한 줄에 들어오게 함 */
+    .event-chip.birthday-chip { letter-spacing: -0.02em; }
     /* ⭐ 중요 일정: 달력 칸 강조 (다른 카테고리 색보다 우선) */
     .event-chip.important-chip { background: #FFF1F2 !important; color: #B91C1C !important; border: 1.5px solid #DC2626 !important; font-weight: 900; box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.16); }
     .more-chip { font-size: 10px; font-weight: 800; color: #334155; padding-left: 2px; pointer-events: none; }
@@ -906,11 +920,13 @@
       .shift-badge { font-size: 9px; padding: 1px 4px; }
       .lunar-sub { font-size: 8.5px; }
       .event-chip { font-size: 9.5px; padding: 1px 3px; }
+      .event-chip.birthday-chip { font-size: 8.5px; padding: 1px 2px; letter-spacing: -0.04em; }
       .form-row { grid-template-columns: 1fr; }
       .kpi-value { font-size: 19px; }
       body.font-large { --day-font-size: 22px; --day-badge-size: 34px; }
       body.font-large .day-cell { min-height: 104px; }
       body.font-large .event-chip { font-size: 10.5px; padding: 2px 4px; }
+      body.font-large .event-chip.birthday-chip { font-size: 9.5px; padding: 1px 3px; }
       .control-row { gap: 6px; }
       .control-row .font-size-btn { padding: 5px 8px; }
       .control-row .shift-toggle-btn { padding: 4px 8px; }
@@ -1227,6 +1243,7 @@
     }
 
     html[data-theme="dark"] .user-tenure-text { color: #60A5FA; }
+    html[data-theme="dark"] .user-age-text { color: #FBBF24; }
 
     html[data-theme="dark"] .pill-mini-btn { background: #1E293B; border-color: #3B4D68; color: #F1F5F9; }
     html[data-theme="dark"] .pill-mini-btn.shortcut { background: #12294A; border-color: #3B82F6; color: #93C5FD; }
@@ -1505,6 +1522,30 @@
     .day-cell.other-month .solar-term-chip { opacity: 0.45; }
     html[data-theme="dark"] .solar-term-chip { background: #3A2410; border-color: #C2410C; color: #FDBA74; }
 
+    /* ===== v15: 정년 D-day 배지 (매월 1일 칸에만) ===== */
+    .retire-row {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-top: 1px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .retire-badge {
+      display: inline-block;
+      padding: 1px 4px;
+      border-radius: 4px;
+      border: 1px solid #93C5FD;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-size: 8.5px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    html[data-theme="dark"] .retire-badge { background: #172554; border-color: #2563EB; color: #93C5FD; }
+
     /* ===== v14: 일정 수정 모달 상단 삭제 버튼 (스크롤 없이 바로 삭제) ===== */
     .item-modal-header { gap: 8px; }
     .item-modal-title-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; }
@@ -1549,6 +1590,7 @@
           <div class="profile-inline">
             <span id="headerUserName" class="user-name-text"></span>
             <span id="headerTenure" class="user-tenure-text"></span>
+            <span id="headerAge" class="user-age-text"></span>
           </div>
         </div>
         <span id="kiaEmblemWrap" class="kia-emblem-wrap" aria-label="KIA 엠블럼"></span>
@@ -1741,6 +1783,23 @@
           <label class="form-label" for="settingsTenureAutoText">근속년수 (자동 계산)</label>
           <input type="text" id="settingsTenureAutoText" class="form-control" readonly placeholder="입사일 입력 시 자동 계산" />
         </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="settingsBirthDateInput">생년월일 (만 나이 자동 표시)</label>
+          <input type="date" id="settingsBirthDateInput" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="settingsBirthCalTypeSelect">양력 / 음력</label>
+          <select id="settingsBirthCalTypeSelect" class="form-control">
+            <option value="solar">양력</option>
+            <option value="lunar">음력</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="settingsRetireDateInput">정년 기준일 (매월 1일 D-day 표시)</label>
+        <input type="date" id="settingsRetireDateInput" class="form-control" />
       </div>
       <div class="form-group">
         <label class="form-label" for="settingsAnnivAlarmSelect">입사기념일 알람 설정</label>
@@ -2185,7 +2244,11 @@
         lastBackupAt: 'kia_cal_last_backup_at',
         backupSnoozeUntil: 'kia_cal_backup_snooze_until',
         stickers: 'kia_cal_stickers_v1',
-        hiddenMemos: 'kia_cal_hidden_memos_v1'
+        hiddenMemos: 'kia_cal_hidden_memos_v1',
+        birthDate: 'kia_cal_birth_date_v1',
+        birthCalType: 'kia_cal_birth_caltype_v1',
+        birthSolarDate: 'kia_cal_birth_solar_v1',
+        retireDate: 'kia_cal_retire_date_v1'
       };
 
       var QUICK_CATS = ['특근', '연차', '월차', '조퇴', '잔업(O.T)', '생일', '조합활동', '경조휴가', '회의'];
@@ -2237,12 +2300,12 @@
       };
       var ALLOWED_CATEGORIES = Object.keys(CATEGORY_COLORS);
 
-      // 오프라인 한국 음력 데이터 (2025~2028)
+      // 오프라인 한국 음력 데이터 (2025~2028 · 한국천문연구원 음양력 기준으로 v15에서 바로잡음)
       var LUNAR_TABLE = {
-        2025: { newYear: '2025-01-29', leapMonth: 6, days: [29,30,29,29,30,29,30,30,29,30,30,29,30] },
-        2026: { newYear: '2026-02-17', leapMonth: 0, days: [29,30,29,29,30,29,29,30,30,29,30,30] },
-        2027: { newYear: '2027-02-07', leapMonth: 0, days: [29,30,30,29,29,30,29,29,30,29,30,30] },
-        2028: { newYear: '2028-01-26', leapMonth: 5, days: [30,29,30,29,30,29,29,30,29,30,29,30,30] }
+        2025: { newYear: '2025-01-29', leapMonth: 6, days: [30,29,30,29,29,30,29,30,29,30,30,30,29] },
+        2026: { newYear: '2026-02-17', leapMonth: 0, days: [30,29,30,29,29,30,29,30,29,30,30,30] },
+        2027: { newYear: '2027-02-07', leapMonth: 0, days: [29,30,29,30,29,29,30,29,29,30,30,30] },
+        2028: { newYear: '2028-01-27', leapMonth: 5, days: [29,30,30,29,30,29,29,30,29,29,30,30,29] }
       };
 
       // v14: 24절기 (2026~2027 · 한국천문연구원 달력자료, 한국 표준시 기준 날짜)
@@ -2280,6 +2343,10 @@
         userName: '',
         joinDate: '',
         manualTenure: '',
+        birthDate: '',
+        birthCalType: 'solar',
+        birthSolarDate: '',
+        retireDate: '',
         annivAlarm: 'none',
         emblemShow: true,
         customEmblem: '',
@@ -2325,14 +2392,15 @@
         return Math.floor((diff + start.getDay()) / 7) + 1;
       }
 
-      function showToast(msg) {
+      function showToast(msg, durationMs) {
         try {
           var t = document.getElementById('toast');
           if (!t) return;
           t.textContent = msg;
           t.classList.add('show');
           clearTimeout(showToast._timer);
-          showToast._timer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+          var ms = (Number(durationMs) > 0) ? Number(durationMs) : 2200;
+          showToast._timer = setTimeout(function () { t.classList.remove('show'); }, ms);
         } catch (e) {}
       }
 
@@ -2492,6 +2560,57 @@
         } catch (e) {}
       }
 
+      /* ===== v15: 만 나이 계산 (양력/음력) ===== */
+      function getBirthAgeValue() {
+        try {
+          var b = String(state.birthDate || '');
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(b) || !isValidEventDateKey(b)) return null;
+          var by = Number(b.slice(0, 4));
+          var bm = Number(b.slice(5, 7));
+          var bd = Number(b.slice(8, 10));
+          var ty = now.getFullYear();
+          var todayKey = TODAY_KEY;
+          var bKey = '';
+          if (state.birthCalType === 'lunar') {
+            // 올해 음력 생일의 양력 날짜 (한국천문연구원 음력표 기준)
+            bKey = lunarToSolarKey(ty, bm, bd) || '';
+            if (!bKey && /^\d{4}-\d{2}-\d{2}$/.test(state.birthSolarDate || '')) {
+              // 표에 없는 먼 연도: 가져오기 시 함께 받은 양력 환산일의 월·일을 사용
+              bKey = ty + String(state.birthSolarDate).slice(4);
+            }
+            if (!bKey) {
+              // 마지막 근사: 음력 1월 1일을 2월 4일쯤으로 보고 음력 월·일만큼 더함
+              var approx = new Date(ty, 1, 4);
+              approx.setDate(approx.getDate() + Math.round((bm - 1) * 29.53) + (bd - 1));
+              bKey = fmtDateKey(approx.getFullYear(), approx.getMonth(), approx.getDate());
+            }
+          } else {
+            if (bm === 2 && bd === 29) {
+              var isLeapYear = (ty % 4 === 0 && ty % 100 !== 0) || ty % 400 === 0;
+              bKey = ty + (isLeapYear ? '-02-29' : '-02-28');
+            } else {
+              bKey = ty + '-' + pad2(bm) + '-' + pad2(bd);
+            }
+          }
+          var age = ty - by - (todayKey < bKey ? 1 : 0);
+          if (age < 0 || age > 150) return null;
+          return age;
+        } catch (e) { return null; }
+      }
+
+      /* ===== v15: 정년 D-day 문구 (매월 1일 칸 전용) ===== */
+      function getRetireDdayText(dk) {
+        try {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(state.retireDate || '')) return '';
+          if (!isValidEventDateKey(state.retireDate)) return '';
+          var a = parseDateKey(dk), b = parseDateKey(state.retireDate);
+          var diff = Math.round((b.getTime() - a.getTime()) / 86400000);
+          if (diff > 0) return '정년 D-' + diff;
+          if (diff === 0) return '정년 D-DAY';
+          return '정년 D+' + Math.abs(diff);
+        } catch (e) { return ''; }
+      }
+
       function renderProfileHeader() {
         try {
           renderTitleAndEmblem();
@@ -2511,6 +2630,17 @@
           } else {
             tenureEl.textContent = '';
             tenureEl.classList.remove('visible');
+          }
+          var ageEl = document.getElementById('headerAge');
+          if (ageEl) {
+            var ageVal = getBirthAgeValue();
+            if (ageVal !== null) {
+              ageEl.textContent = '만 ' + ageVal + '세';
+              ageEl.classList.add('visible');
+            } else {
+              ageEl.textContent = '';
+              ageEl.classList.remove('visible');
+            }
           }
         } catch (e) {}
       }
@@ -2637,6 +2767,15 @@
           var showRaw = safeGet(KEYS.emblemShow);
           state.emblemShow = showRaw === null ? true : showRaw !== '0';
           state.customEmblem = safeGet(KEYS.customEmblem) || '';
+        } catch (e) {}
+        try {
+          var bdRaw = safeGet(KEYS.birthDate) || '';
+          state.birthDate = /^\d{4}-\d{2}-\d{2}$/.test(bdRaw) ? bdRaw : '';
+          state.birthCalType = safeGet(KEYS.birthCalType) === 'lunar' ? 'lunar' : 'solar';
+          var bsRaw = safeGet(KEYS.birthSolarDate) || '';
+          state.birthSolarDate = /^\d{4}-\d{2}-\d{2}$/.test(bsRaw) ? bsRaw : '';
+          var rdRaw = safeGet(KEYS.retireDate) || '';
+          state.retireDate = /^\d{4}-\d{2}-\d{2}$/.test(rdRaw) ? rdRaw : '';
         } catch (e) {}
         try {
           var stRes = null;
@@ -2973,11 +3112,15 @@
           if (!item || !item.startDate) return false;
           var rep = item.repeatType || 'none';
           if (item.category === '생일' && rep === 'yearly' && item.calendarType === 'lunar') {
+            // v15: 최근 연도(음력표 범위)는 기존처럼 startDate(양력)를 음력으로 바꿔 쓰고,
+            //      과거 생년의 음력 생일(startDate가 음력 날짜 자체)은 입력된 월·일을 음력으로 사용
             var baseLunar = solarToLunar(item.startDate);
-            if (baseLunar) {
+            var lMonth = baseLunar ? baseLunar.month : Number(String(item.startDate).slice(5, 7));
+            var lDay = baseLunar ? baseLunar.day : Number(String(item.startDate).slice(8, 10));
+            if (lMonth >= 1 && lMonth <= 12 && lDay >= 1 && lDay <= 31) {
               var sy = Number(dk.slice(0, 4));
-              return lunarToSolarKey(sy, baseLunar.month, baseLunar.day) === dk ||
-                     lunarToSolarKey(sy - 1, baseLunar.month, baseLunar.day) === dk;
+              return lunarToSolarKey(sy, lMonth, lDay) === dk ||
+                     lunarToSolarKey(sy - 1, lMonth, lDay) === dk;
             }
           }
           if (rep === 'weekly') {
@@ -3167,6 +3310,20 @@
               cell.appendChild(termRow);
             }
 
+            // 🎯 v15: 정년 D-day 배지 — 매월 1일 칸에만 표시 (2~30일에는 표시 안 함)
+            if (d === 1 && !isOther) {
+              var retireTxt = getRetireDdayText(dk);
+              if (retireTxt) {
+                var retireRow = document.createElement('div');
+                retireRow.className = 'retire-row';
+                var retireChip = document.createElement('span');
+                retireChip.className = 'retire-badge';
+                retireChip.textContent = retireTxt;
+                retireRow.appendChild(retireChip);
+                cell.appendChild(retireRow);
+              }
+            }
+
             // 🎨 날짜 스티커 (공개 표시 — 숨김 메모는 여기에 절대 렌더링하지 않음)
             var dayStickers = getStickers(dk);
             if (dayStickers.length) {
@@ -3200,13 +3357,14 @@
               var isImportant = it.important === true;
               var extra = '';
               if (it.isAnniversary) extra = ' anniversary-chip';
+              else if (it.category === '생일') extra = ' birthday-chip';
               else if (it.category === '조퇴') extra = ' early-leave-chip';
               else if (it.category === '잔업(O.T)') extra = ' ot-hours-chip';
               else if (it.category === '조합활동') extra = ' union-chip';
               else if (it.category === '회의') extra = ' meeting-chip';
               if (isImportant) extra += ' important-chip';
               chip.className = 'event-chip' + extra;
-              if (!extra) chip.style.backgroundColor = CATEGORY_COLORS[it.category] || '#334155';
+              if (!extra || it.category === '생일') chip.style.backgroundColor = CATEGORY_COLORS[it.category] || '#334155';
               chip.setAttribute('data-item-id', it.id);
               chip.setAttribute('data-date', dk);
               if (isImportant) chip.setAttribute('data-important', '1');
@@ -3951,6 +4109,9 @@
             document.getElementById('settingsUserNameInput').value = state.userName;
             document.getElementById('settingsJoinDateInput').value = state.joinDate;
             updateSettingsTenureAuto();
+            document.getElementById('settingsBirthDateInput').value = state.birthDate || '';
+            document.getElementById('settingsBirthCalTypeSelect').value = state.birthCalType === 'lunar' ? 'lunar' : 'solar';
+            document.getElementById('settingsRetireDateInput').value = state.retireDate || '';
             document.getElementById('settingsAnnivAlarmSelect').value = state.annivAlarm;
             document.getElementById('settingsEmblemShowToggle').checked = state.emblemShow;
             document.getElementById('settingsEmblemFileInput').value = '';
@@ -4015,6 +4176,17 @@
             state.joinDate = document.getElementById('settingsJoinDateInput').value;
             state.manualTenure = ''; // 설정에서는 근속년수 자동 계산만 사용
             state.annivAlarm = document.getElementById('settingsAnnivAlarmSelect').value;
+            var newBirthDate = document.getElementById('settingsBirthDateInput').value;
+            var newBirthCalType = document.getElementById('settingsBirthCalTypeSelect').value === 'lunar' ? 'lunar' : 'solar';
+            if (newBirthDate !== state.birthDate || newBirthCalType !== state.birthCalType) state.birthSolarDate = '';
+            state.birthDate = /^\d{4}-\d{2}-\d{2}$/.test(newBirthDate) ? newBirthDate : '';
+            state.birthCalType = newBirthCalType;
+            var newRetireDate = document.getElementById('settingsRetireDateInput').value;
+            state.retireDate = /^\d{4}-\d{2}-\d{2}$/.test(newRetireDate) ? newRetireDate : '';
+            safeSet(KEYS.birthDate, state.birthDate);
+            safeSet(KEYS.birthCalType, state.birthCalType);
+            safeSet(KEYS.birthSolarDate, state.birthSolarDate || '');
+            safeSet(KEYS.retireDate, state.retireDate);
             safeSet(KEYS.userName, state.userName);
             safeSet(KEYS.joinDate, state.joinDate);
             safeSet(KEYS.manualTenure, state.manualTenure);
@@ -4628,17 +4800,120 @@
         }
       }
 
+      /* ============================================================
+         v15: 개인 생일·나이·정년 1탭 가져오기
+         (#importPersonal=Base64URL(UTF-8 JSON) 또는 ?importPersonal=...)
+         - 이 기기의 localStorage에만 저장하고 주소창(해시·쿼리)은 즉시 지웁니다.
+         - 해시(#)는 서버로 전송되지 않아 서버 기록에 남지 않습니다.
+         ============================================================ */
+      function readPersonalImportRaw() {
+        try {
+          var h = String(window.location.hash || '');
+          if (h.indexOf('#') === 0) h = h.slice(1);
+          if (h.indexOf('importPersonal=') === 0) {
+            var v = h.slice('importPersonal='.length).split('&')[0];
+            if (v) return v;
+          }
+          if (window.location.search && typeof URLSearchParams === 'function') {
+            var p = new URLSearchParams(window.location.search);
+            var q = p.get('importPersonal');
+            if (q) return q;
+          }
+        } catch (e) {}
+        return '';
+      }
+
+      function cleanPersonalImportUrl() {
+        try {
+          if (window.history && typeof window.history.replaceState === 'function' && window.location) {
+            window.history.replaceState(null, '', window.location.pathname);
+          }
+        } catch (e) {}
+      }
+
+      function applyPersonalImportParam() {
+        try {
+          var raw = readPersonalImportRaw();
+          if (!raw) return '';
+          cleanPersonalImportUrl();
+          var json = decodeBase64Utf8(raw);
+          if (!json) return '';
+          var data = null;
+          try { data = JSON.parse(json); } catch (e) { return ''; }
+          if (!data || typeof data !== 'object' || Array.isArray(data)) return '';
+          var applied = false;
+
+          var bDate = String(data.birthDate || '').trim();
+          var bSolar = String(data.birthSolarDate || '').trim();
+          var bType = data.birthCalType === 'lunar' ? 'lunar' : 'solar';
+          if (/^\d{4}-\d{2}-\d{2}$/.test(bDate) && isValidEventDateKey(bDate)) {
+            state.birthDate = bDate;
+            state.birthCalType = bType;
+            state.birthSolarDate = (/^\d{4}-\d{2}-\d{2}$/.test(bSolar) && isValidEventDateKey(bSolar)) ? bSolar : '';
+            safeSet(KEYS.birthDate, state.birthDate);
+            safeSet(KEYS.birthCalType, state.birthCalType);
+            safeSet(KEYS.birthSolarDate, state.birthSolarDate);
+            applied = true;
+          }
+          var rDate = String(data.retireDate || '').trim();
+          if (/^\d{4}-\d{2}-\d{2}$/.test(rDate) && isValidEventDateKey(rDate)) {
+            state.retireDate = rDate;
+            safeSet(KEYS.retireDate, state.retireDate);
+            applied = true;
+          }
+
+          var added = 0, skipped = 0;
+          if (Array.isArray(data.events)) {
+            data.events.slice(0, 100).forEach(function (ev, i) {
+              if (!ev || typeof ev !== 'object') return;
+              var title = String(ev.title || '').replace(/\s+/g, ' ').trim();
+              var sd = String(ev.startDate || '').trim();
+              if (!title || title.length > 60 || !isValidEventDateKey(sd)) return;
+              var ctype = ev.calendarType === 'lunar' ? 'lunar' : 'solar';
+              var memo = String(ev.memo || '').replace(/\r\n?/g, '\n').trim();
+              if (memo.length > 200) memo = memo.slice(0, 199) + '…';
+              var id = String(ev.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) || ('pb-' + i + '-' + sd);
+              var cat = ALLOWED_CATEGORIES.indexOf(String(ev.category || '')) !== -1 ? String(ev.category) : '생일';
+              var exists = state.items.some(function (x) {
+                if (!x) return false;
+                if (x.id === id) return true;
+                return x.title === title && x.startDate === sd && x.category === cat;
+              });
+              if (exists) { skipped++; return; }
+              state.items.push({
+                id: id,
+                title: title,
+                startDate: sd,
+                category: cat,
+                repeatType: 'yearly',
+                calendarType: ctype,
+                hours: 0,
+                memo: memo
+              });
+              added++;
+            });
+          }
+          if (added > 0) saveItems();
+          if (!applied && added === 0) return '';
+          return '개인 생일·나이·정년 설정이 이 기기에만 저장되었습니다.';
+        } catch (e) {
+          return '';
+        }
+      }
+
       function init() {
         try {
           loadState();
           applyTheme(state.theme, false);
           applyFontSize(state.fontSize);
           bindEvents();
+          var personalMsg = applyPersonalImportParam();
           var noticeMsg = applyNoticeQueryParam();
           var attendanceMsg = applyAttendanceQueryParam();
           renderCalendar();
           checkAnniversaryAlarm();
-          if (noticeMsg) showToast(noticeMsg);
+          if (personalMsg) showToast(personalMsg, 4200);
+          else if (noticeMsg) showToast(noticeMsg);
           else if (attendanceMsg) showToast(attendanceMsg);
         } catch (err) { console.error('init error:', err); }
       }
