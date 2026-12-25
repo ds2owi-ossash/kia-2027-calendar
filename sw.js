@@ -1,11 +1,11 @@
-/* KIA calendar 오프라인 캐시 (Service Worker) — v15
+/* KIA calendar 오프라인 캐시 (Service Worker) — v16
  * index.html과 같은 폴더에 올리면 자동 등록됩니다.
  * 페이지(HTML)는 네트워크 우선(no-store) → 항상 최신 index.html을 먼저 받고,
  * 오프라인이거나 네트워크가 너무 느릴 때만 캐시로 엽니다.
  *   → 카렌더를 새로 올려도 sw.js의 캐시 버전을 매번 올리지 않아도 다음 접속에 바로 새 화면이 열립니다.
  * 그 밖의 같은 출처 정적 파일은 캐시 우선으로 응답합니다.
  */
-const CACHE_NAME = 'kia-calendar-cache-v15';
+const CACHE_NAME = 'kia-calendar-cache-v16';
 const CORE_ASSETS = ['./', './index.html', './icon-180.png', './icon-192.png', './icon-512.png'];
 const NETWORK_TIMEOUT_MS = 4500;
 

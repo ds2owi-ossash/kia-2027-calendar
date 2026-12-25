@@ -125,8 +125,10 @@
     /* 성명 & 근속년수: 배경색/테두리/패딩 없음, 동일 14px */
     .profile-inline {
       display: inline-flex;
-      align-items: baseline;
-      gap: 8px;
+      align-items: center;
+      gap: 6px 8px;
+      flex-wrap: wrap;
+      min-width: 0;
       font-size: 14px;
       font-weight: 800;
       background: transparent;
@@ -1522,29 +1524,96 @@
     .day-cell.other-month .solar-term-chip { opacity: 0.45; }
     html[data-theme="dark"] .solar-term-chip { background: #3A2410; border-color: #C2410C; color: #FDBA74; }
 
-    /* ===== v15: 정년 D-day 배지 (매월 1일 칸에만) ===== */
-    .retire-row {
-      display: flex;
-      justify-content: flex-start;
+    /* ===== v16: 헤더 정년 D-day · 근무일수 칩 + 정산 팝업 ===== */
+    .user-retire-chip {
+      display: none;
       align-items: center;
-      margin-top: 1px;
-      line-height: 1;
-      pointer-events: none;
-    }
-    .retire-badge {
-      display: inline-block;
-      padding: 1px 4px;
-      border-radius: 4px;
-      border: 1px solid #93C5FD;
       background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.3;
       color: #1D4ED8;
-      font-size: 8.5px;
-      font-weight: 900;
-      line-height: 1.25;
-      letter-spacing: -0.03em;
       white-space: nowrap;
+      cursor: pointer;
     }
-    html[data-theme="dark"] .retire-badge { background: #172554; border-color: #2563EB; color: #93C5FD; }
+    .user-retire-chip.visible { display: inline-flex; }
+    .user-retire-chip:active { transform: scale(0.97); }
+    html[data-theme="dark"] .user-retire-chip { background: #172554; border-color: #2563EB; color: #93C5FD; }
+
+    .retire-breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .retire-breakdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .retire-breakdown-label { color: #334155; text-align: left; }
+    .retire-breakdown-value { color: #0F172A; white-space: nowrap; }
+    .retire-breakdown-item.minus .retire-breakdown-value { color: #BE123C; }
+    .retire-breakdown-item.plus .retire-breakdown-value { color: #1D4ED8; }
+    .retire-ot-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #BFDBFE;
+      background: #EFF6FF;
+      color: #1E3A8A;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .retire-ot-toggle input { width: 17px; height: 17px; flex-shrink: 0; accent-color: #1D4ED8; }
+    .retire-ot-toggle strong { color: #1D4ED8; }
+    .retire-final-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 2px solid #1D4ED8;
+      background: #DBEAFE;
+    }
+    .retire-final-label { font-size: 13.5px; font-weight: 900; color: #1E3A8A; }
+    .retire-final-value { font-size: 20px; font-weight: 900; color: #1D4ED8; white-space: nowrap; }
+    .retire-breakdown-notice {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #64748B;
+      word-break: keep-all;
+    }
+    html[data-theme="dark"] .retire-breakdown-item { background: #111C33; border-color: #243247; }
+    html[data-theme="dark"] .retire-breakdown-label { color: #CBD5E1; }
+    html[data-theme="dark"] .retire-breakdown-value { color: #F1F5F9; }
+    html[data-theme="dark"] .retire-breakdown-item.minus .retire-breakdown-value { color: #FCA5A5; }
+    html[data-theme="dark"] .retire-breakdown-item.plus .retire-breakdown-value { color: #93C5FD; }
+    html[data-theme="dark"] .retire-ot-toggle { background: #172554; border-color: #2563EB; color: #BFDBFE; }
+    html[data-theme="dark"] .retire-ot-toggle strong { color: #93C5FD; }
+    html[data-theme="dark"] .retire-final-box { background: #172554; border-color: #3B82F6; }
+    html[data-theme="dark"] .retire-final-label { color: #BFDBFE; }
+    html[data-theme="dark"] .retire-final-value { color: #93C5FD; }
+    html[data-theme="dark"] .retire-breakdown-notice { color: #94A3B8; }
+
+    @media (max-width: 480px) {
+      .user-retire-chip { font-size: 11.5px; padding: 2px 7px; }
+    }
 
     /* ===== v14: 일정 수정 모달 상단 삭제 버튼 (스크롤 없이 바로 삭제) ===== */
     .item-modal-header { gap: 8px; }
@@ -1591,6 +1660,7 @@
             <span id="headerUserName" class="user-name-text"></span>
             <span id="headerTenure" class="user-tenure-text"></span>
             <span id="headerAge" class="user-age-text"></span>
+            <button type="button" id="headerRetireChip" class="user-retire-chip" title="정년 · 근무일수 정산 보기" aria-label="정년 근무일수 정산 보기"></button>
           </div>
         </div>
         <span id="kiaEmblemWrap" class="kia-emblem-wrap" aria-label="KIA 엠블럼"></span>
@@ -1798,7 +1868,7 @@
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label" for="settingsRetireDateInput">정년 기준일 (매월 1일 D-day 표시)</label>
+        <label class="form-label" for="settingsRetireDateInput">정년 기준일 (헤더 D-day · 근무일수 표시)</label>
         <input type="date" id="settingsRetireDateInput" class="form-control" />
       </div>
       <div class="form-group">
@@ -1849,6 +1919,50 @@
       <div class="modal-footer">
         <button type="button" class="action-btn" data-close="settingsModal">닫기</button>
         <button type="button" id="saveAllSettingsBtn" class="action-btn primary">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- v16: 정년 · 근무일수 정산 팝업 -->
+  <div id="retireBreakdownModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="정년 · 근무일수 정산">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 class="modal-title">🎯 정년 · 근무일수 정산</h3>
+        <button type="button" class="modal-close-btn" data-close="retireBreakdownModal" aria-label="정산 팝업 닫기">×</button>
+      </div>
+      <div class="retire-breakdown-list">
+        <div class="retire-breakdown-item">
+          <span class="retire-breakdown-label">정년 기준일</span>
+          <span id="retireBdDate" class="retire-breakdown-value"></span>
+        </div>
+        <div class="retire-breakdown-item">
+          <span class="retire-breakdown-label">총 남은 일수</span>
+          <span id="retireBdTotal" class="retire-breakdown-value"></span>
+        </div>
+        <div class="retire-breakdown-item minus">
+          <span class="retire-breakdown-label">주말 (토·일)</span>
+          <span id="retireBdWeekend" class="retire-breakdown-value"></span>
+        </div>
+        <div class="retire-breakdown-item minus">
+          <span class="retire-breakdown-label">정규휴무·공휴일 (평일)</span>
+          <span id="retireBdHoliday" class="retire-breakdown-value"></span>
+        </div>
+        <div class="retire-breakdown-item minus">
+          <span class="retire-breakdown-label">연차·월차·경조휴가·교육 (평일)</span>
+          <span id="retireBdPersonal" class="retire-breakdown-value"></span>
+        </div>
+      </div>
+      <label class="retire-ot-toggle" for="retireBdIncludeSpecial">
+        <input type="checkbox" id="retireBdIncludeSpecial" />
+        <span>주말 특근 <strong id="retireBdSpecial">(+0일)</strong> 근무일 포함</span>
+      </label>
+      <div class="retire-final-box">
+        <span class="retire-final-label">최종 남은 근무일수</span>
+        <span id="retireBdWork" class="retire-final-value"></span>
+      </div>
+      <p class="retire-breakdown-notice">※ 현재 달력에 등록된 정규휴무·공휴일(2026.12~2028.01 내장분)과 직접 입력한 일정만 반영됩니다. 2028~2030년 회사 지정 휴무·연차는 추가되는 대로 자동 정산됩니다.</p>
+      <div class="modal-footer">
+        <button type="button" class="action-btn" data-close="retireBreakdownModal">닫기</button>
       </div>
     </div>
   </div>
@@ -2248,7 +2362,8 @@
         birthDate: 'kia_cal_birth_date_v1',
         birthCalType: 'kia_cal_birth_caltype_v1',
         birthSolarDate: 'kia_cal_birth_solar_v1',
-        retireDate: 'kia_cal_retire_date_v1'
+        retireDate: 'kia_cal_retire_date_v1',
+        retireIncludeSpecial: 'kia_cal_retire_include_ot_work_v1'
       };
 
       var QUICK_CATS = ['특근', '연차', '월차', '조퇴', '잔업(O.T)', '생일', '조합활동', '경조휴가', '회의'];
@@ -2347,6 +2462,7 @@
         birthCalType: 'solar',
         birthSolarDate: '',
         retireDate: '',
+        retireIncludeSpecial: true,
         annivAlarm: 'none',
         emblemShow: true,
         customEmblem: '',
@@ -2598,17 +2714,95 @@
         } catch (e) { return null; }
       }
 
-      /* ===== v15: 정년 D-day 문구 (매월 1일 칸 전용) ===== */
-      function getRetireDdayText(dk) {
+      /* ===== v16: 정년 · 근무일수 정산 ===== */
+      function isRetireHolidayItem(it) {
+        if (!it) return false;
+        if (it.holiday === true) return true;
+        if (it.holiday === false) return false;
+        if (it.category === '정기휴가') return true;
+        return String(it.title || '').indexOf('창립기념일') !== -1;
+      }
+      function isRetirePersonalOffItem(it) {
+        if (!it) return false;
+        var cat = String(it.category || '');
+        if (cat === '연차' || cat === '월차' || cat === '경조휴가') return true;
+        if (cat.indexOf('교육') !== -1) return true;
+        if (String(it.title || '').indexOf('교육') !== -1) return true;
+        if (String(it.memo || '').indexOf('교육') !== -1) return true;
+        return false;
+      }
+      function fmtCount(n) {
+        try { return Number(n || 0).toLocaleString('ko-KR'); } catch (e) { return String(Number(n || 0)); }
+      }
+      function calcRetireBreakdown(todayKey, retireDateKey, includeSpecialWork) {
+        var out = { totalDays: 0, weekendDays: 0, holidayDays: 0, personalOffDays: 0, specialWorkDays: 0, workDays: 0 };
         try {
-          if (!/^\d{4}-\d{2}-\d{2}$/.test(state.retireDate || '')) return '';
-          if (!isValidEventDateKey(state.retireDate)) return '';
-          var a = parseDateKey(dk), b = parseDateKey(state.retireDate);
-          var diff = Math.round((b.getTime() - a.getTime()) / 86400000);
-          if (diff > 0) return '정년 D-' + diff;
-          if (diff === 0) return '정년 D-DAY';
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(String(todayKey || '')) || !isValidEventDateKey(todayKey)) return out;
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(String(retireDateKey || '')) || !isValidEventDateKey(retireDateKey)) return out;
+          var t0 = parseDateKey(todayKey);
+          var t1 = parseDateKey(retireDateKey);
+          var diff = Math.round((t1.getTime() - t0.getTime()) / 86400000);
+          if (diff <= 0) return out;
+          out.totalDays = diff;
+          var cur = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + 1);
+          var end = new Date(t1.getFullYear(), t1.getMonth(), t1.getDate());
+          while (cur.getTime() <= end.getTime()) {
+            var dk = fmtDateKey(cur.getFullYear(), cur.getMonth(), cur.getDate());
+            var dow = cur.getDay();
+            var dayItems = state.items.filter(function (it) { return itemMatchesDate(it, dk); });
+            if (dow === 0 || dow === 6) {
+              out.weekendDays++;
+              if (dayItems.some(function (it) { return it && it.category === '특근'; })) out.specialWorkDays++;
+            } else if (dayItems.some(isRetireHolidayItem)) {
+              out.holidayDays++;
+            } else if (dayItems.some(isRetirePersonalOffItem)) {
+              out.personalOffDays++;
+            }
+            cur.setDate(cur.getDate() + 1);
+          }
+          out.workDays = Math.max(0, out.totalDays - out.weekendDays - out.holidayDays - out.personalOffDays + (includeSpecialWork ? out.specialWorkDays : 0));
+        } catch (e) {}
+        return out;
+      }
+      function getRetireDiffDays(todayKey, retireDateKey) {
+        try {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(String(retireDateKey || '')) || !isValidEventDateKey(retireDateKey)) return null;
+          var a = parseDateKey(todayKey), b = parseDateKey(retireDateKey);
+          return Math.round((b.getTime() - a.getTime()) / 86400000);
+        } catch (e) { return null; }
+      }
+      function getRetireChipText() {
+        try {
+          var diff = getRetireDiffDays(TODAY_KEY, state.retireDate);
+          if (diff === null) return '';
+          if (diff > 0) {
+            var bd = calcRetireBreakdown(TODAY_KEY, state.retireDate, state.retireIncludeSpecial);
+            return '정년 D-' + diff + ' · 근무 ' + fmtCount(bd.workDays) + '일';
+          }
+          if (diff === 0) return '정년 D-DAY · 근무 0일';
           return '정년 D+' + Math.abs(diff);
         } catch (e) { return ''; }
+      }
+      function renderRetireBreakdownModal() {
+        try {
+          var bd = calcRetireBreakdown(TODAY_KEY, state.retireDate, state.retireIncludeSpecial);
+          var dateEl = document.getElementById('retireBdDate');
+          if (dateEl) dateEl.textContent = state.retireDate;
+          var totalEl = document.getElementById('retireBdTotal');
+          if (totalEl) totalEl.textContent = fmtCount(bd.totalDays) + '일';
+          var weekendEl = document.getElementById('retireBdWeekend');
+          if (weekendEl) weekendEl.textContent = '-' + fmtCount(bd.weekendDays) + '일';
+          var holidayEl = document.getElementById('retireBdHoliday');
+          if (holidayEl) holidayEl.textContent = '-' + fmtCount(bd.holidayDays) + '일';
+          var personalEl = document.getElementById('retireBdPersonal');
+          if (personalEl) personalEl.textContent = '-' + fmtCount(bd.personalOffDays) + '일';
+          var specialEl = document.getElementById('retireBdSpecial');
+          if (specialEl) specialEl.textContent = '(+' + fmtCount(bd.specialWorkDays) + '일)';
+          var cb = document.getElementById('retireBdIncludeSpecial');
+          if (cb) cb.checked = !!state.retireIncludeSpecial;
+          var workEl = document.getElementById('retireBdWork');
+          if (workEl) workEl.textContent = fmtCount(bd.workDays) + '일';
+        } catch (e) {}
       }
 
       function renderProfileHeader() {
@@ -2640,6 +2834,17 @@
             } else {
               ageEl.textContent = '';
               ageEl.classList.remove('visible');
+            }
+          }
+          var retireChip = document.getElementById('headerRetireChip');
+          if (retireChip) {
+            var retireTxt = getRetireChipText();
+            if (retireTxt) {
+              retireChip.textContent = retireTxt;
+              retireChip.classList.add('visible');
+            } else {
+              retireChip.textContent = '';
+              retireChip.classList.remove('visible');
             }
           }
         } catch (e) {}
@@ -2776,6 +2981,7 @@
           state.birthSolarDate = /^\d{4}-\d{2}-\d{2}$/.test(bsRaw) ? bsRaw : '';
           var rdRaw = safeGet(KEYS.retireDate) || '';
           state.retireDate = /^\d{4}-\d{2}-\d{2}$/.test(rdRaw) ? rdRaw : '';
+          state.retireIncludeSpecial = safeGet(KEYS.retireIncludeSpecial) !== '0';
         } catch (e) {}
         try {
           var stRes = null;
@@ -3308,20 +3514,6 @@
               termChip.textContent = solarTerm;
               termRow.appendChild(termChip);
               cell.appendChild(termRow);
-            }
-
-            // 🎯 v15: 정년 D-day 배지 — 매월 1일 칸에만 표시 (2~30일에는 표시 안 함)
-            if (d === 1 && !isOther) {
-              var retireTxt = getRetireDdayText(dk);
-              if (retireTxt) {
-                var retireRow = document.createElement('div');
-                retireRow.className = 'retire-row';
-                var retireChip = document.createElement('span');
-                retireChip.className = 'retire-badge';
-                retireChip.textContent = retireTxt;
-                retireRow.appendChild(retireChip);
-                cell.appendChild(retireRow);
-              }
             }
 
             // 🎨 날짜 스티커 (공개 표시 — 숨김 메모는 여기에 절대 렌더링하지 않음)
@@ -4105,6 +4297,23 @@
             showToast('삭제되었습니다.');
           });
 
+          var headerRetireChipEl = document.getElementById('headerRetireChip');
+          if (headerRetireChipEl) {
+            headerRetireChipEl.addEventListener('click', function () {
+              if (!state.retireDate) return;
+              renderRetireBreakdownModal();
+              document.getElementById('retireBreakdownModal').classList.add('open');
+            });
+          }
+          var retireBdIncludeEl = document.getElementById('retireBdIncludeSpecial');
+          if (retireBdIncludeEl) {
+            retireBdIncludeEl.addEventListener('change', function (e) {
+              state.retireIncludeSpecial = !!e.target.checked;
+              safeSet(KEYS.retireIncludeSpecial, state.retireIncludeSpecial ? '1' : '0');
+              renderRetireBreakdownModal();
+              renderProfileHeader();
+            });
+          }
           document.getElementById('openSettingsModalBtn').addEventListener('click', function () {
             document.getElementById('settingsUserNameInput').value = state.userName;
             document.getElementById('settingsJoinDateInput').value = state.joinDate;
@@ -4802,6 +5011,7 @@
 
       /* ============================================================
          v15: 개인 생일·나이·정년 1탭 가져오기
+         v16: 정년 D-day·근무일수 헤더 칩 + 정산 팝업(주말 특근 포함 토글), 매월 1일 배지 삭제
          (#importPersonal=Base64URL(UTF-8 JSON) 또는 ?importPersonal=...)
          - 이 기기의 localStorage에만 저장하고 주소창(해시·쿼리)은 즉시 지웁니다.
          - 해시(#)는 서버로 전송되지 않아 서버 기록에 남지 않습니다.
