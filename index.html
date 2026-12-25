@@ -1960,7 +1960,7 @@
         <span class="retire-final-label">최종 남은 근무일수</span>
         <span id="retireBdWork" class="retire-final-value"></span>
       </div>
-      <p class="retire-breakdown-notice">※ 현재 달력에 등록된 정규휴무·공휴일(2026.12~2028.01 내장분)과 직접 입력한 일정만 반영됩니다. 2028~2030년 회사 지정 휴무·연차는 추가되는 대로 자동 정산됩니다.</p>
+      <p class="retire-breakdown-notice">※ 2026.12~2028.01 기아 정규휴무와 2028~2030년 고정 양력 공휴일·노조창립기념일, 직접 입력한 일정이 반영됩니다. 2028~2030년 설·추석·하계휴가·대체휴무는 추후 확정 시 추가됩니다.</p>
       <div class="modal-footer">
         <button type="button" class="action-btn" data-close="retireBreakdownModal">닫기</button>
       </div>
@@ -2355,6 +2355,7 @@
         emblemShow: 'kia_cal_emblem_show_v2',
         customEmblem: 'kia_cal_custom_emblem_v2',
         holidaySeed: 'kia_cal_hol27_seeded_v1',
+        holidaySeedV17: 'kia_cal_hol28_30_seeded_v17',
         lastBackupAt: 'kia_cal_last_backup_at',
         backupSnoozeUntil: 'kia_cal_backup_snooze_until',
         stickers: 'kia_cal_stickers_v1',
@@ -2637,8 +2638,45 @@
           { id: 'hol27-43', title: '신정휴가', startDate: '2028-01-02', category: '정기휴가', repeatType: 'none', hours: 0, memo: '2027 달력 휴일', holiday: true }
       ];
 
+      // v17: 2028~2030년 고정 양력 공휴일 + 노조창립기념일 (생산예정표 확정 시 갱신)
+      // 2028-01-01은 hol27-42 '신정휴가'로 이미 있어 제외
+      var HOLIDAY_ITEMS_FIXED_28_30 = [
+          { id: 'hol28-1', title: '삼일절', startDate: '2028-03-01', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol28-2', title: '노동절', startDate: '2028-05-01', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol28-3', title: '어린이날', startDate: '2028-05-05', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol28-4', title: '현충일', startDate: '2028-06-06', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol28-5', title: '제헌절', startDate: '2028-07-17', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol28-6', title: '광복절', startDate: '2028-08-15', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol28-7', title: '개천절', startDate: '2028-10-03', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol28-8', title: '한글날', startDate: '2028-10-09', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol28-9', title: '노조창립기념일', startDate: '2028-10-24', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol28-10', title: '성탄절', startDate: '2028-12-25', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol29-1', title: '신정', startDate: '2029-01-01', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol29-2', title: '삼일절', startDate: '2029-03-01', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol29-3', title: '노동절', startDate: '2029-05-01', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol29-4', title: '어린이날', startDate: '2029-05-05', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol29-5', title: '현충일', startDate: '2029-06-06', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol29-6', title: '제헌절', startDate: '2029-07-17', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol29-7', title: '광복절', startDate: '2029-08-15', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol29-8', title: '개천절', startDate: '2029-10-03', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol29-9', title: '한글날', startDate: '2029-10-09', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol29-10', title: '노조창립기념일', startDate: '2029-10-24', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol29-11', title: '성탄절', startDate: '2029-12-25', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol30-1', title: '신정', startDate: '2030-01-01', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol30-2', title: '삼일절', startDate: '2030-03-01', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol30-3', title: '노동절', startDate: '2030-05-01', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol30-4', title: '어린이날', startDate: '2030-05-05', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol30-5', title: '현충일', startDate: '2030-06-06', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol30-6', title: '제헌절', startDate: '2030-07-17', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol30-7', title: '광복절', startDate: '2030-08-15', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol30-8', title: '개천절', startDate: '2030-10-03', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol30-9', title: '한글날', startDate: '2030-10-09', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol30-10', title: '노조창립기념일', startDate: '2030-10-24', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true },
+          { id: 'hol30-11', title: '성탄절', startDate: '2030-12-25', category: '정기휴가', repeatType: 'none', hours: 0, memo: '고정 공휴일 (생산예정표 확정 시 갱신)', holiday: true }
+      ];
+
       function createDefaultItems() {
-        return HOLIDAY_ITEMS_2027.slice();
+        return HOLIDAY_ITEMS_2027.concat(HOLIDAY_ITEMS_FIXED_28_30);
       }
 
       function getDisplayTenureText() {
@@ -2950,6 +2988,15 @@
               if (!haveIds[h.id]) { state.items.push(h); holChanged = true; }
             });
             safeSet(KEYS.holidaySeed, '1');
+          }
+          // v17: 2028~2030년 고정 공휴일 32건 병합 (기존 사용자도 1회 추가, 삭제·초기화한 항목은 되살리지 않음)
+          if (!safeGet(KEYS.holidaySeedV17)) {
+            var haveIds17 = {};
+            state.items.forEach(function (it) { if (it && it.id) haveIds17[it.id] = true; });
+            HOLIDAY_ITEMS_FIXED_28_30.forEach(function (h) {
+              if (!haveIds17[h.id]) { state.items.push(h); holChanged = true; }
+            });
+            safeSet(KEYS.holidaySeedV17, '1');
           }
           if (holChanged) safeSet(KEYS.events, JSON.stringify(state.items));
         } catch (e) { state.items = createDefaultItems(); }
@@ -5012,6 +5059,7 @@
       /* ============================================================
          v15: 개인 생일·나이·정년 1탭 가져오기
          v16: 정년 D-day·근무일수 헤더 칩 + 정산 팝업(주말 특근 포함 토글), 매월 1일 배지 삭제
+         v17: 2028~2030년 고정 양력 공휴일 + 노조창립기념일 32건 기본 내장 (기존 저장분에도 병합)
          (#importPersonal=Base64URL(UTF-8 JSON) 또는 ?importPersonal=...)
          - 이 기기의 localStorage에만 저장하고 주소창(해시·쿼리)은 즉시 지웁니다.
          - 해시(#)는 서버로 전송되지 않아 서버 기록에 남지 않습니다.
